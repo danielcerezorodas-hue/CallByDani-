@@ -26,10 +26,14 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
+  // /contact?quote=1 → mismo formulario, pero como "Request a quote"
+  const [quote, setQuote] = useState(false);
 
   // Si viene de la página de pricing (/contact?agents=3), guardamos cuántos agentes eligió
   useEffect(() => {
-    const agents = Number.parseInt(new URLSearchParams(window.location.search).get("agents"), 10);
+    const params = new URLSearchParams(window.location.search);
+    setQuote(params.get("quote") === "1");
+    const agents = Number.parseInt(params.get("agents"), 10);
     if (agents >= 1 && agents <= 20) {
       setForm(p => ({ ...p, plan: `${agents} agent${agents === 1 ? "" : "s"}` }));
     }
@@ -60,7 +64,7 @@ export default function ContactPage() {
       monthly_calls: form.calls.trim(),
       plan: form.plan,
       message: form.message.trim(),
-      source: "contact",
+      source: quote ? "quote" : "contact",
     });
     if (error) {
       setError("Something went wrong. Please try again.");
@@ -81,9 +85,13 @@ export default function ContactPage() {
             <span style={{ fontWeight: 900, fontSize: 17, color: "#ffffff" }}>CallByDani</span>
           </a>
           <h1 style={{ fontSize: 36, fontWeight: 900, color: "#ffffff", marginBottom: 12, lineHeight: 1.2 }}>
-            Let's get you started
+            {quote ? "Get your free quote" : "Let's get you started"}
           </h1>
-          <p style={{ color: "#94a3b8", fontSize: 15 }}>Fill out the form and we'll contact you within 24 hours.</p>
+          <p style={{ color: "#94a3b8", fontSize: 15 }}>
+            {quote
+              ? "Tell us about your business and your call volume. We'll send you a custom quote within 24 hours."
+              : "Fill out the form and we'll contact you within 24 hours."}
+          </p>
         </div>
 
         <div style={{ background: "#1a2e4a", border: "1px solid #2c4868", borderRadius: 20, padding: "40px 36px" }}>
@@ -153,7 +161,7 @@ export default function ContactPage() {
             color: "#ffffff", border: "none", borderRadius: 12, fontWeight: 900, fontSize: 15,
             cursor: loading ? "not-allowed" : "pointer", fontFamily: "inherit"
           }}>
-            {loading ? "Sending..." : "Get Started — We'll Contact You →"}
+            {loading ? "Sending..." : quote ? "Request My Free Quote →" : "Get Started — We'll Contact You →"}
           </button>
 
           <div style={{ textAlign: "center", marginTop: 16, color: "#94a3b8", fontSize: 12 }}>

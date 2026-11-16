@@ -28,9 +28,60 @@ const C = {
 const STATS = [
   { value: "98%", label: "Resolution rate" },
   { value: "< 2s", label: "Answer time" },
-  { value: "24/7", label: "Coverage" },
+  { value: "24/7", label: "AI coverage" },
   { value: "EN/ES", label: "Bilingual" },
 ];
+
+// Qué hacemos, explicado sin rodeos
+const SERVICES = [
+  { icon: "📞", title: "We answer your calls", desc: "Your business number is answered live, in English or Spanish, with your company's name and greeting." },
+  { icon: "📅", title: "We book appointments", desc: "Test drives, consultations, service visits and showings go straight onto your calendar." },
+  { icon: "🎯", title: "We capture & qualify leads", desc: "Every caller's name, number and need is recorded, so your team only calls back the ones ready to buy." },
+  { icon: "💰", title: "We sell for you", desc: "Your agent knows your products, prices and promotions, and turns questions into sales." },
+];
+
+// Las dos formas de trabajar con nosotros
+const PLANS = [
+  {
+    tag: "DEDICATED AGENT",
+    title: "A real bilingual person",
+    desc: "A dedicated agent who works only for your business, 8 hours a day, Monday to Friday. Add more agents for longer hours, up to 24/7 coverage with 5 or more.",
+    from: "From $1,550 / agent / month",
+  },
+  {
+    tag: "AI RECEPTIONIST",
+    title: "24/7 AI voice receptionist",
+    desc: "An AI receptionist that answers in English and Spanish, day and night, weekends and holidays included. Perfect for after-hours calls.",
+    from: "$197 / month",
+  },
+];
+
+// Qué recibes en tu primera semana gratis
+const FREE_WEEK = [
+  { day: "DAY 1", title: "Quick onboarding", desc: "Tell us how your business works and upload your FAQs, prices and policies. Forward your number and we go live." },
+  { day: "DAYS 1–7", title: "Your calls answered, for free", desc: "A bilingual agent answers your real customer calls while we train them on your business. You pay nothing for the calls or the training." },
+  { day: "EVERY CALL", title: "Recordings & summaries", desc: "Each call is recorded and summarized, and the summary goes to your email or WhatsApp. Watch everything live from your dashboard." },
+  { day: "ALL WEEK", title: "Adjust as you go", desc: "Tell us what to say differently and we update your agent's training right away, so by day 7 they sound like part of your team." },
+  { day: "DAY 8", title: "You decide", desc: "Happy? Your dedicated agent, already trained, starts on day 8. Not for you? Let us know before day 8 and you're never charged." },
+];
+
+// Por qué un call center bilingüe. Datos: U.S. Census Bureau (ACS 2022 y estimaciones de población 2023).
+const WHY_STATS = [
+  { value: "41M+", label: "people in the US speak Spanish at home" },
+  { value: "65M+", label: "Hispanic people live in the US, about 1 in 5 Americans" },
+  { value: "#2", label: "the US has the 2nd-largest Spanish-speaking population in the world" },
+];
+
+const WHY_REASONS = [
+  { icon: "🤝", title: "Customers buy from people they understand", desc: "When a caller can explain what they need in their own language, they trust you faster and are more likely to buy." },
+  { icon: "📈", title: "Reach a market your competitors miss", desc: "Many businesses can't serve Spanish-speaking callers well. Being the one that can is a real advantage." },
+  { icon: "✅", title: "Fewer mistakes, fewer lost calls", desc: "No language barrier means fewer misunderstandings, fewer hang-ups and fewer missed appointments." },
+  { icon: "💸", title: "No need to hire bilingual staff", desc: "Get bilingual coverage without recruiting, training or paying benefits for a new employee." },
+];
+
+// Testimonios de clientes reales. Añade aquí: { quote: "...", name: "Nombre", company: "Empresa" }.
+// La sección solo se muestra cuando hay al menos uno.
+const TESTIMONIALS = [];
 
 const SECTORS = [
   {
@@ -143,8 +194,9 @@ export default function LandingPage() {
   }
 
   const navLinks = [
-    { label: "Features", href: "#features" },
-    { label: "How it works", href: "#how" },
+    { label: "What we do", href: "#services" },
+    { label: "Free week", href: "#free-week" },
+    { label: "Why bilingual", href: "#why-bilingual" },
     { label: "Who it's for", href: "#who" },
     { label: "Pricing", href: "/pricing" },
     { label: "Contact", href: "/contact" },
@@ -273,12 +325,16 @@ export default function LandingPage() {
             Your calls answered.<br />
             <span style={{ fontStyle: "italic", color: C.sky }}>Every single one.</span>
           </h1>
-          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: "clamp(15px, 2vw, 18px)", lineHeight: 1.7, maxWidth: 520, margin: "0 auto 44px" }}>
-            Real bilingual agents trained on your business. Your first week, training included, is on us. No hiring, no overhead.
+          <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "clamp(15px, 2vw, 18px)", lineHeight: 1.7, maxWidth: 600, margin: "0 auto 16px" }}>
+            CallByDani is a <strong style={{ color: C.white }}>bilingual English & Spanish call center</strong> for your business.
+            Our agents answer your phone, book appointments, capture leads and sell for you, trained on your business.
+          </p>
+          <p style={{ color: C.sky, fontSize: 15, fontWeight: 700, marginBottom: 40 }}>
+            Your first week is free: real calls answered + agent training included. <a href="#free-week" style={{ color: C.white }}>See what you get ↓</a>
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 60 }}>
-            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.blue, color: C.white, border: "none", borderRadius: 12, padding: "15px 36px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Playfair Display', serif", boxShadow: `0 0 40px ${C.blue}40` }}>Your First Week Is On Us →</button>
-            <button onClick={() => window.location.href = "/contact"} style={{ background: "rgba(255,255,255,0.1)", color: C.white, border: "1px solid rgba(255,255,255,0.2)", borderRadius: 12, padding: "15px 28px", fontWeight: 700, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}>Talk to Sales</button>
+            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.blue, color: C.white, border: "none", borderRadius: 12, padding: "15px 36px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Playfair Display', serif", boxShadow: `0 0 40px ${C.blue}40` }}>Start My Free Week →</button>
+            <button onClick={() => window.location.href = "/contact?quote=1"} style={{ background: "rgba(255,255,255,0.1)", color: C.white, border: "1px solid rgba(255,255,255,0.2)", borderRadius: 12, padding: "15px 28px", fontWeight: 700, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}>Get a Free Quote</button>
           </div>
           <div style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
             {STATS.map((s, i) => (
@@ -311,6 +367,101 @@ export default function LandingPage() {
           </div>
         </section>
       )}
+
+      {/* WHAT WE DO */}
+      <section id="services" style={{ padding: "90px 24px", background: C.white }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>WHAT WE DO</div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+              Your phone, answered by a <span style={{ fontStyle: "italic", color: C.blue }}>bilingual team</span>
+            </h2>
+            <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, maxWidth: 620, margin: "14px auto 0" }}>
+              You forward your business number to us. We answer every call as if we were in your office, in the language your customer speaks.
+            </p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, marginBottom: 32 }}>
+            {SERVICES.map((s, i) => (
+              <div key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px" }}>
+                <div style={{ fontSize: 28, marginBottom: 12 }}>{s.icon}</div>
+                <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 8 }}>{s.title}</div>
+                <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.7 }}>{s.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+            {PLANS.map((p, i) => (
+              <div key={i} style={{ background: `linear-gradient(160deg, ${C.navyDark}, ${C.navyLight})`, borderRadius: 18, padding: "28px 26px", color: C.white, display: "flex", flexDirection: "column" }}>
+                <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>{p.tag}</div>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 700, marginBottom: 10 }}>{p.title}</div>
+                <div style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, lineHeight: 1.7, flex: 1, marginBottom: 16 }}>{p.desc}</div>
+                <div style={{ color: C.white, fontWeight: 800, fontSize: 14 }}>{p.from}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: 24 }}>
+            <a href="/contact?quote=1" style={{ color: C.blue, fontWeight: 700, fontSize: 14 }}>Not sure what you need? Get a free custom quote →</a>
+          </div>
+        </div>
+      </section>
+
+      {/* FREE FIRST WEEK */}
+      <section id="free-week" style={{ padding: "90px 24px", background: C.offWhite }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 48 }}>
+            <div style={{ display: "inline-block", background: C.greenDim, color: C.xmasGreen, border: `1px solid ${C.green}50`, borderRadius: 20, padding: "5px 16px", fontSize: 12, fontWeight: 800, letterSpacing: 1, marginBottom: 16 }}>$0 FOR YOUR FIRST 7 DAYS</div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+              Your first week is <span style={{ fontStyle: "italic", color: C.blue }}>free</span>. Here's what you get.
+            </h2>
+            <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, maxWidth: 620, margin: "14px auto 0" }}>
+              This isn't a demo. For 7 days a real bilingual agent answers your real customers, and we train them on your business at no cost.
+            </p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14 }}>
+            {FREE_WEEK.map((w, i) => (
+              <div key={i} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 16, padding: "22px 20px", borderTop: `4px solid ${i === FREE_WEEK.length - 1 ? C.green : C.blue}` }}>
+                <div style={{ color: i === FREE_WEEK.length - 1 ? C.xmasGreen : C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>{w.day}</div>
+                <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 8 }}>{w.title}</div>
+                <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.65 }}>{w.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: 36 }}>
+            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.navy, color: C.white, border: "none", borderRadius: 12, padding: "15px 34px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Playfair Display', serif" }}>Start My Free Week →</button>
+            <div style={{ color: C.light, fontSize: 12, marginTop: 12 }}>Card required · Nothing charged until day 8 · Cancel before day 8 and pay $0</div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY BILINGUAL */}
+      <section id="why-bilingual" style={{ padding: "90px 24px", background: C.white }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 44 }}>
+            <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>WHY BILINGUAL</div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+              Why your business needs a <span style={{ fontStyle: "italic", color: C.blue }}>bilingual call center</span>
+            </h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginBottom: 12 }}>
+            {WHY_STATS.map((s, i) => (
+              <div key={i} style={{ textAlign: "center", background: C.navyDark, borderRadius: 16, padding: "26px 20px" }}>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, fontWeight: 900, color: C.sky }}>{s.value}</div>
+                <div style={{ color: "rgba(255,255,255,0.75)", fontSize: 13, lineHeight: 1.5, marginTop: 6 }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <div style={{ color: C.light, fontSize: 11, textAlign: "center", marginBottom: 36 }}>Sources: U.S. Census Bureau, Instituto Cervantes.</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
+            {WHY_REASONS.map((r, i) => (
+              <div key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px" }}>
+                <div style={{ fontSize: 28, marginBottom: 12 }}>{r.icon}</div>
+                <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 8 }}>{r.title}</div>
+                <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.7 }}>{r.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* DEMO VIDEO */}
 <section id="demo" style={{ padding: "90px 24px", background: C.navyDark }}>
@@ -447,6 +598,30 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* TESTIMONIALS (solo si hay testimonios reales) */}
+      {TESTIMONIALS.length > 0 && (
+        <section id="testimonials" style={{ padding: "90px 24px", background: C.white }}>
+          <div style={{ maxWidth: 960, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 44 }}>
+              <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>TESTIMONIALS</div>
+              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+                What our <span style={{ fontStyle: "italic", color: C.blue }}>clients say</span>
+              </h2>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+              {TESTIMONIALS.map((t, i) => (
+                <figure key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "26px 24px" }}>
+                  <blockquote style={{ color: C.text, fontSize: 15, lineHeight: 1.7, marginBottom: 16 }}>"{t.quote}"</blockquote>
+                  <figcaption style={{ fontWeight: 800, fontSize: 14, color: C.navy }}>
+                    {t.name}<span style={{ color: C.muted, fontWeight: 500 }}> · {t.company}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section style={{ padding: "90px 24px", background: C.offWhite }}>

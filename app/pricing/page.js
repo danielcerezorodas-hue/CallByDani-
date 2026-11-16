@@ -296,6 +296,9 @@ export default function PricingPage() {
       <p style={{ textAlign: "center", color: C.muted, fontSize: 13, marginTop: 20, padding: "0 24px" }}>
         Each agent works 40 hours a week (about {Math.round(HOURS_PER_MONTH)} hours a month) dedicated only to your business.
       </p>
+      <p style={{ textAlign: "center", fontSize: 14, marginTop: 10, padding: "0 24px" }}>
+        Need 24/7 coverage, custom hours or a large team? <a href="/contact?quote=1" style={{ color: C.blue, fontWeight: 700 }}>Get a free custom quote →</a>
+      </p>
 
       {/* CALCULATOR */}
       <section style={{ padding: "44px 24px 0" }}>
