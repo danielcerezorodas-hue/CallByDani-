@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Claves locales, nunca subir
 security keys.txt
+
+# Permisos locales de Claude Code
+.claude/settings.local.json
