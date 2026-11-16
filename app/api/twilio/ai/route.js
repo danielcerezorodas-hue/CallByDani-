@@ -3,7 +3,7 @@
 // Se activa por empresa con phone_lines.answer_mode = 'ai' o 'ai_then_agents'.
 import twilio from "twilio";
 import Anthropic from "@anthropic-ai/sdk";
-import { readTwilioRequest, twiml, forbidden, db, origin, normalizePhone, ringAgents, leaveVoicemail, finishAiCall, findAgents, VOICE } from "../helpers";
+import { readTwilioRequest, twiml, forbidden, db, origin, normalizePhone, ringAgents, leaveVoicemail, finishAiCall, findAgents, backupPhoneFor, VOICE } from "../helpers";
 
 const MODEL = "claude-sonnet-5-5";
 // Twilio espera la respuesta como mucho 15 s: dejamos margen y no reintentamos
@@ -61,6 +61,8 @@ function buildSystem({ business, lang, mode, callerNumber, notes, docs }) {
 
   const transferRule = mode === "ai_then_agents"
     ? `- If the caller asks for a person, or needs something you can't handle from the information below, set action to "transfer" and tell them in your reply that you're connecting them with the team.`
+    : mode === "ai_then_person"
+    ? `- Only if the caller explicitly asks to speak with a person, set action to "transfer" and tell them in your reply that you're connecting them with the team. For anything else, handle it yourself or take a message.`
     : `- Never use action "transfer". Don't mention transferring the call, and never say that nobody is available or that you can't connect them. If they ask for a person, gladly say you'll take their details so the team can reach out to them soon, and take them.`;
 
   return `You are the virtual receptionist of ${business}, answering a live phone call. You are an AI assistant; if asked, say so honestly.
@@ -199,11 +201,12 @@ export async function POST(req) {
     .select("title, content")
     .eq("phone_number", lineNumber)
     .order("created_at");
-  // "IA y luego agentes" solo transfiere si hay algún agente conectado; si no, la IA toma el recado
+  // "IA y luego agentes" transfiere si hay algún agente conectado. Si no hay, pero la línea tiene
+  // celular de respaldo, solo transfiere cuando el cliente pide una persona; si no, la IA toma el recado.
   let promptMode = mode;
   if (mode === "ai_then_agents") {
     const available = (await findAgents(lineNumber, 1)).length > 0 || (await findAgents(lineNumber, 2)).length > 0;
-    if (!available) promptMode = "ai_no_agents";
+    if (!available) promptMode = backupPhoneFor(lineNumber) ? "ai_then_person" : "ai_no_agents";
   }
   const system = buildSystem({ business, lang, mode: promptMode, callerNumber: call?.from_number || p.From, notes: line?.notes, docs: docs || [] });
   const messages = [...transcript, { role: "user", content: speech }];
@@ -221,7 +224,7 @@ export async function POST(req) {
   if (lead.urgent) update.urgent = true;
   await supa.from("calls").update(update).eq("call_sid", p.CallSid);
 
-  if (turn.action === "transfer" && promptMode === "ai_then_agents") return handOff(turn.reply);
+  if (turn.action === "transfer" && (promptMode === "ai_then_agents" || promptMode === "ai_then_person")) return handOff(turn.reply);
 
   if (turn.action === "end") {
     response.say(VOICE[lang], turn.reply);

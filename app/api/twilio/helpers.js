@@ -223,6 +223,17 @@ export async function findAgents(phoneNumber, stage) {
   return online.filter(a => a.is_pool).map(a => a.agent_id).slice(0, 10);
 }
 
+// Celular de respaldo de una línea, cuando no hay agentes conectados.
+// BACKUP_PHONES = "+18556846989:+19106838879" (varias líneas separadas por comas)
+export function backupPhoneFor(lineNumber) {
+  const line = normalizePhone(lineNumber);
+  for (const pair of (process.env.BACKUP_PHONES || "").split(",")) {
+    const [from, to] = pair.split(":").map(normalizePhone);
+    if (from && to && from === line) return to;
+  }
+  return "";
+}
+
 // Arma la respuesta para sonar a los agentes (o mandar a buzón si no hay nadie).
 // extra: parámetros adicionales para la pantalla del agente (p. ej. lo que ya tomó la IA)
 export async function ringAgents(req, response, { to, from, lang, business, callSid, stage, extra = {} }) {
@@ -234,6 +245,20 @@ export async function ringAgents(req, response, { to, from, lang, business, call
     agents = await findAgents(to, 2);
   }
   if (agents.length === 0) {
+    // Sin agentes conectados: si la línea tiene un celular de respaldo, suena ahí; si no, buzón
+    const backup = backupPhoneFor(to);
+    if (backup) {
+      const dial = response.dial({
+        timeout: 25,
+        answerOnBridge: true,
+        record: "record-from-answer-dual",
+        recordingStatusCallback: `${base}/api/twilio/recording?type=call`,
+        recordingStatusCallbackEvent: "completed",
+        action: `${base}/api/twilio/dial-done?${new URLSearchParams({ lang, stage: "backup" })}`,
+      });
+      dial.number(backup);
+      return response;
+    }
     leaveVoicemail(req, response, lang);
     return response;
   }
