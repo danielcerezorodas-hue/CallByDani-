@@ -255,6 +255,9 @@ export async function ringAgents(req, response, { to, from, lang, business, call
         recordingStatusCallback: `${base}/api/twilio/recording?type=call`,
         recordingStatusCallbackEvent: "completed",
         action: `${base}/api/twilio/dial-done?${new URLSearchParams({ lang, stage: "backup" })}`,
+        // Se muestra el número del cliente; si el que llama es el mismo celular, mostramos la línea
+        // (si no, la compañía lo toma como "llamar a tu propio buzón" y pide la contraseña)
+        ...(normalizePhone(from) === backup ? { callerId: normalizePhone(to) } : {}),
       });
       dial.number(backup);
       return response;
