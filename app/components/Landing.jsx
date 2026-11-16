@@ -151,7 +151,7 @@ const CONTACT = {
 };
 
 const STEPS = [
-  { n: "01", title: "Register online", desc: "Create your account and choose your plan in under 3 minutes." },
+  { n: "01", title: "Register online", desc: "Create your account and choose the plan that fits your business." },
   { n: "02", title: "Upload your documents", desc: "Policies, FAQs, price lists. We use them to train your agent during your free first week." },
   { n: "03", title: "Forward your number", desc: "One redirect and your calls go straight to your bilingual team." },
 ];
@@ -488,7 +488,7 @@ export default function LandingPage() {
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>HOW IT WORKS</div>
             <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
-              Up and running in <span style={{ fontStyle: "italic", color: C.blue }}>under 10 minutes</span>
+              Getting started in <span style={{ fontStyle: "italic", color: C.blue }}>3 simple steps</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
