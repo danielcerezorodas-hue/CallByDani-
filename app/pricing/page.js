@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { saveLead, isValidEmail } from "../leads";
+import { trackConversion } from "../ads";
 
 const C = {
   navy: "#1a2e4a",
@@ -137,6 +138,7 @@ export default function PricingPage() {
       });
       const data = await res.json();
       if (data.url) {
+        await trackConversion("checkout"); // Google Ads; espera máx. 1 s antes de ir a Stripe
         window.location.href = data.url;
         return;
       }
@@ -159,6 +161,7 @@ export default function PricingPage() {
       });
       const data = await res.json();
       if (data.url) {
+        await trackConversion("checkout"); // Google Ads; espera máx. 1 s antes de ir a Stripe
         window.location.href = data.url;
         return;
       }

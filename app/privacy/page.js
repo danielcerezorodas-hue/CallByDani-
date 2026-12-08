@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="November 2, 2026">
+    <LegalPage title="Privacy Policy" updated="December 7, 2026">
       <p>
         This policy explains how CBD Business Solutions LLC, doing business as CallByDani (&quot;CallByDani,&quot; &quot;we&quot;), collects,
         uses and protects personal information when you visit callbydani.com, become a client, or call a business that uses our
@@ -59,10 +59,22 @@ export default function PrivacyPage() {
         <li><b>Stripe</b>: payments and subscriptions.</li>
         <li><b>Supabase</b>: database, sign-in and document storage.</li>
         <li><b>Vercel</b>: website and application hosting.</li>
+        <li><b>Google</b>: advertising, ad conversion tracking and remarketing (see &quot;Cookies and advertising&quot;).</li>
         <li><b>Anthropic</b>: AI used by our AI receptionist and by the assistant that helps our agents during calls.</li>
         <li><b>Our email delivery provider</b>: account and call summary emails.</li>
       </ul>
       <p>We may also disclose information if required by law or to protect the rights and safety of our clients, callers or CallByDani.</p>
+
+      <h2>Cookies and advertising</h2>
+      <p>
+        Our website uses Google Ads cookies and similar technologies. They tell us when a visit from one of our ads leads to an action,
+        such as sending our contact form, tapping our phone number or starting checkout (conversion tracking). They also let Google show
+        our ads to people who have visited our site, on Google and on other websites (remarketing). Google collects and uses this
+        information under its own <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">advertising
+        policies</a>. You can turn off personalized ads from Google in{" "}
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or block or delete
+        cookies in your browser settings.
+      </p>
 
       <h2>How long we keep it</h2>
       <p>

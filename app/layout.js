@@ -1,5 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { ADS_ID } from "./ads";
+import GoogleAds from "./components/GoogleAds";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +22,19 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Google Ads: solo si NEXT_PUBLIC_GOOGLE_ADS_ID tiene valor (ver app/ads.js) */}
+        {ADS_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ADS_ID)}`}
+              strategy="afterInteractive"
+            />
+            <GoogleAds />
+          </>
+        )}
+      </body>
     </html>
   );
 }

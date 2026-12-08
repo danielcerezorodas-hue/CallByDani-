@@ -1,0 +1,283 @@
+"use client";
+
+// Landing de Google Ads, pensada primero para móvil: el objetivo es que llamen al 855 o dejen sus datos.
+// Mismos colores y fuentes que la landing principal. Si cambian precios, cámbialos también en /pricing y Stripe.
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { saveLead, isValidEmail } from "../leads";
+
+const C = {
+  navy: "#1a2e4a",
+  navyDark: "#0f1e30",
+  navyLight: "#243d5c",
+  blue: "#0ea5e9",
+  sky: "#38bdf8",
+  white: "#ffffff",
+  offWhite: "#f8fafc",
+  border: "#e2e8f0",
+  text: "#1e293b",
+  muted: "#64748b",
+  light: "#94a3b8",
+  green: "#22c55e",
+};
+
+const PHONE = "+18556846989";
+const PHONE_LABEL = "(855) 684-6989";
+
+const BENEFITS = [
+  { icon: "🌎", title: "English & Spanish", desc: "Every caller is answered in the language they're most comfortable with." },
+  { icon: "📅", title: "Appointments booked", desc: "Consultations, service visits and showings go straight onto your calendar." },
+  { icon: "🎯", title: "Leads captured", desc: "Name, number and what they need, so you only call back the ones ready to buy." },
+  { icon: "📋", title: "Every call summarized", desc: "Recordings and a summary of each call, sent to your email or WhatsApp." },
+];
+
+const BUSINESS_TYPES = [
+  "Auto Dealer", "Plumbing / HVAC", "Law Firm", "Real Estate", "Medical / Dental",
+  "Restaurant", "Executive / CEO", "E-commerce", "Construction", "Insurance", "Other",
+];
+
+const FONTS = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap";
+
+export default function AdsLanding() {
+  const router = useRouter();
+  const [form, setForm] = useState({ firstName: "", email: "", phone: "", businessType: "" });
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  function update(key, value) {
+    setForm(p => ({ ...p, [key]: value }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!form.firstName.trim() || !form.email.trim() || !form.businessType) {
+      setError("Please fill in your name, email and business type.");
+      return;
+    }
+    if (!isValidEmail(form.email)) {
+      setError("Please enter a valid email.");
+      return;
+    }
+    setSending(true);
+    setError("");
+    const err = await saveLead({
+      email: form.email.trim().toLowerCase(),
+      first_name: form.firstName.trim(),
+      phone: form.phone.trim(),
+      sector: form.businessType,
+      source: "ads_landing",
+    });
+    if (err) {
+      setError("Something went wrong. Please try again, or call us.");
+      setSending(false);
+    } else {
+      // /thank-you cuenta la conversión de Google Ads
+      router.push("/thank-you");
+    }
+  }
+
+  const eyebrow = { color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 10 };
+  const h2 = { fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 900, lineHeight: 1.15 };
+  const input = {
+    width: "100%", background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, color: C.text,
+    padding: "14px 14px", fontSize: 16, outline: "none", fontFamily: "inherit",
+  };
+  const label = { display: "block", color: C.muted, fontSize: 11, fontWeight: 700, letterSpacing: 1, marginBottom: 6 };
+
+  return (
+    <div style={{ background: C.white, fontFamily: "'DM Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
+      <link href={FONTS} rel="stylesheet" />
+      <style>{`
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        .call-bar { display: flex; }
+        .nav-call-label { display: none; }
+        @media (min-width: 720px) {
+          .call-bar { display: none; }
+          .nav-call-label { display: inline; }
+          .page-pad-bottom { padding-bottom: 0 !important; }
+        }
+      `}</style>
+
+      <div className="page-pad-bottom" style={{ paddingBottom: 76 }}>
+        {/* TOP BAR */}
+        <nav style={{ background: C.navyDark, padding: "0 20px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <div style={{ width: 34, height: 34, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>☎</div>
+            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 19, color: C.white }}>CallByDani</span>
+          </a>
+          <a href={`tel:${PHONE}`} aria-label={`Call ${PHONE_LABEL}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.blue, color: C.white, borderRadius: 10, padding: "9px 14px", fontWeight: 800, fontSize: 14, textDecoration: "none" }}>
+            📞 <span className="nav-call-label">{PHONE_LABEL}</span>
+          </a>
+        </nav>
+
+        {/* HERO */}
+        <section style={{ background: `linear-gradient(160deg, ${C.navyDark} 0%, ${C.navyLight} 100%)`, padding: "48px 20px 56px", textAlign: "center" }}>
+          <div style={{ maxWidth: 680, margin: "0 auto" }}>
+            <div style={{ ...eyebrow, color: C.sky }}>ENGLISH & SPANISH · FOR US BUSINESSES</div>
+            <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 8vw, 56px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 18 }}>
+              Bilingual call answering<br />
+              <span style={{ fontStyle: "italic", color: C.sky }}>for your business.</span>
+            </h1>
+            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "clamp(16px, 2.5vw, 18px)", lineHeight: 1.6, marginBottom: 30 }}>
+              Never miss a customer because of the language they speak. We answer your calls in English and Spanish,
+              book appointments and capture every lead.
+            </p>
+
+            <a href={`tel:${PHONE}`} style={{
+              display: "block", maxWidth: 420, margin: "0 auto", background: C.blue, color: C.white, borderRadius: 16,
+              padding: "18px 20px", textDecoration: "none", boxShadow: `0 0 40px ${C.blue}55`,
+            }}>
+              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, opacity: 0.9 }}>📞 TAP TO CALL</div>
+              <div style={{ fontSize: "clamp(26px, 7vw, 32px)", fontWeight: 900, marginTop: 4 }}>{PHONE_LABEL}</div>
+            </a>
+            <a href="#get-started" style={{ display: "inline-block", marginTop: 18, color: "rgba(255,255,255,0.8)", fontSize: 15, fontWeight: 600 }}>
+              Or leave your details and we'll call you →
+            </a>
+          </div>
+        </section>
+
+        {/* CALL OUR AI NOW */}
+        <section style={{ padding: "56px 20px", background: C.offWhite }}>
+          <div style={{ maxWidth: 680, margin: "0 auto", background: C.navyDark, color: C.white, borderRadius: 22, padding: "34px 24px", textAlign: "center" }}>
+            <div style={{ ...eyebrow, color: C.sky }}>TRY IT YOURSELF</div>
+            <h2 style={{ ...h2, color: C.white, marginBottom: 14 }}>
+              Call our AI <span style={{ fontStyle: "italic", color: C.sky }}>now</span>
+            </h2>
+            <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 16, lineHeight: 1.65, marginBottom: 22 }}>
+              Our own line is answered by the same AI receptionist your customers would talk to.
+              Call {PHONE_LABEL}, pick English or Spanish, and ask it anything: pricing, how the free week works, or which plan fits you.
+              Prefer a person? Just ask, and it connects you with our team or takes your details so we call you back.
+            </p>
+            <a href={`tel:${PHONE}`} style={{ display: "inline-flex", alignItems: "center", gap: 10, background: C.white, color: C.navyDark, borderRadius: 12, padding: "15px 26px", fontWeight: 900, fontSize: 17, textDecoration: "none" }}>
+              📞 Call the AI · {PHONE_LABEL}
+            </a>
+          </div>
+        </section>
+
+        {/* BENEFITS */}
+        <section style={{ padding: "56px 20px" }}>
+          <div style={{ maxWidth: 900, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 30 }}>
+              <div style={eyebrow}>WHAT YOU GET</div>
+              <h2 style={{ ...h2, color: C.navy }}>Every call answered, <span style={{ fontStyle: "italic", color: C.blue }}>in both languages</span></h2>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14 }}>
+              {BENEFITS.map(b => (
+                <div key={b.title} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "20px 20px" }}>
+                  <div style={{ fontSize: 26, marginBottom: 8 }}>{b.icon}</div>
+                  <div style={{ fontWeight: 800, fontSize: 16, color: C.navy, marginBottom: 6 }}>{b.title}</div>
+                  <div style={{ color: C.muted, fontSize: 14, lineHeight: 1.6 }}>{b.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PRICING SUMMARY */}
+        <section style={{ padding: "56px 20px", background: C.offWhite }}>
+          <div style={{ maxWidth: 900, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 30 }}>
+              <div style={eyebrow}>SIMPLE PRICING</div>
+              <h2 style={{ ...h2, color: C.navy }}>Two ways to <span style={{ fontStyle: "italic", color: C.blue }}>never miss a call</span></h2>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+              <div style={{ background: C.navyDark, color: C.white, borderRadius: 20, padding: "28px 24px" }}>
+                <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 8 }}>AI RECEPTIONIST</div>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 42, fontWeight: 900 }}>$197<span style={{ fontSize: 16, fontWeight: 600, color: C.light }}> /month</span></div>
+                <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>
+                  Answers 24/7 in English and Spanish, nights, weekends and holidays included. 600 minutes included.
+                </p>
+              </div>
+              <div style={{ background: C.white, border: `2px solid ${C.blue}`, borderRadius: 20, padding: "28px 24px" }}>
+                <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 8 }}>DEDICATED BILINGUAL AGENT</div>
+                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 42, fontWeight: 900, color: C.navy }}>
+                  <span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}>from </span>$1,550<span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}> /agent/month</span>
+                </div>
+                <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>
+                  A real person who works only for your business, 8 hours a day, Monday to Friday. Unlimited calls during their shift.
+                </p>
+              </div>
+            </div>
+            <p style={{ textAlign: "center", marginTop: 18, fontSize: 14 }}>
+              <a href="/pricing" style={{ color: C.blue, fontWeight: 700 }}>See full pricing →</a>
+            </p>
+          </div>
+        </section>
+
+        {/* FREE WEEK */}
+        <section style={{ padding: "56px 20px" }}>
+          <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center", border: `2px dashed ${C.blue}`, borderRadius: 22, padding: "32px 22px" }}>
+            <div style={{ fontSize: 34, marginBottom: 8 }}>🎁</div>
+            <h2 style={{ ...h2, color: C.navy, marginBottom: 12 }}>Your first week <span style={{ fontStyle: "italic", color: C.blue }}>is on us</span></h2>
+            <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.65 }}>
+              With a dedicated agent plan, a bilingual agent answers your real customer calls for 7 days while we train them on your business.
+              You pay nothing for the calls or the training. Not for you? Let us know before day 8 and you're never charged.
+            </p>
+          </div>
+        </section>
+
+        {/* CONTACT FORM */}
+        <section id="get-started" style={{ padding: "56px 20px 64px", background: `linear-gradient(160deg, ${C.navyDark} 0%, ${C.navyLight} 100%)` }}>
+          <div style={{ maxWidth: 520, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 24 }}>
+              <div style={{ ...eyebrow, color: C.sky }}>GET STARTED</div>
+              <h2 style={{ ...h2, color: C.white, marginBottom: 10 }}>We'll call you within 24 hours</h2>
+              <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 15 }}>No commitment. ¿Prefiere español? Con gusto.</p>
+            </div>
+            <form onSubmit={handleSubmit} noValidate style={{ background: C.white, borderRadius: 20, padding: "26px 20px" }}>
+              <div style={{ marginBottom: 14 }}>
+                <label style={label} htmlFor="ads-name">FIRST NAME *</label>
+                <input id="ads-name" autoComplete="given-name" value={form.firstName} onChange={e => update("firstName", e.target.value)} placeholder="John" style={input} />
+              </div>
+              <div style={{ marginBottom: 14 }}>
+                <label style={label} htmlFor="ads-email">EMAIL *</label>
+                <input id="ads-email" type="email" autoComplete="email" value={form.email} onChange={e => update("email", e.target.value)} placeholder="john@company.com" style={input} />
+              </div>
+              <div style={{ marginBottom: 14 }}>
+                <label style={label} htmlFor="ads-phone">PHONE</label>
+                <input id="ads-phone" type="tel" autoComplete="tel" value={form.phone} onChange={e => update("phone", e.target.value)} placeholder="(832) 000-0000" style={input} />
+              </div>
+              <div style={{ marginBottom: 20 }}>
+                <label style={label} htmlFor="ads-type">BUSINESS TYPE *</label>
+                <select id="ads-type" value={form.businessType} onChange={e => update("businessType", e.target.value)}
+                  style={{ ...input, color: form.businessType ? C.text : C.light, appearance: "none" }}>
+                  <option value="">Select your industry...</option>
+                  {BUSINESS_TYPES.map(b => <option key={b} value={b}>{b}</option>)}
+                </select>
+              </div>
+              {error && <div style={{ color: "#dc2626", fontSize: 14, marginBottom: 14 }}>⚠ {error}</div>}
+              <button type="submit" disabled={sending} style={{
+                width: "100%", padding: "16px 0", background: C.navy, color: C.white, border: "none", borderRadius: 12,
+                fontWeight: 900, fontSize: 16, cursor: sending ? "not-allowed" : "pointer", fontFamily: "inherit",
+              }}>
+                {sending ? "Sending..." : "Get My Free Week →"}
+              </button>
+              <div style={{ color: C.muted, fontSize: 12, textAlign: "center", marginTop: 12 }}>
+                By sending you agree to our <a href="/privacy" style={{ color: C.blue }}>Privacy Policy</a>.
+              </div>
+            </form>
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer style={{ background: C.navyDark, padding: "24px 20px", textAlign: "center", color: "rgba(255,255,255,0.4)", fontSize: 12 }}>
+          © 2026 CallByDani · All rights reserved
+          <div style={{ marginTop: 8, display: "flex", gap: 18, justifyContent: "center" }}>
+            <a href="/privacy" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>Privacy</a>
+            <a href="/terms" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>Terms</a>
+          </div>
+        </footer>
+      </div>
+
+      {/* Barra fija para llamar (solo móvil) */}
+      <a href={`tel:${PHONE}`} className="call-bar" style={{
+        position: "fixed", left: 12, right: 12, bottom: 12, zIndex: 50, alignItems: "center", justifyContent: "center", gap: 10,
+        background: C.blue, color: C.white, borderRadius: 14, padding: "16px 0", fontWeight: 900, fontSize: 17,
+        textDecoration: "none", boxShadow: "0 8px 30px rgba(15,30,48,0.35)",
+      }}>
+        📞 Call now · {PHONE_LABEL}
+      </a>
+    </div>
+  );
+}

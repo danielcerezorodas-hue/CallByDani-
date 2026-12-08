@@ -1,5 +1,7 @@
 // Página que ve el prospecto después de enviar el formulario de contacto.
-// Google Ads cuenta una conversión ("Submit lead form") cada vez que alguien llega aquí.
+// Google Ads cuenta una conversión ("Submit lead form") cada vez que alguien llega aquí (LeadConversion).
+import LeadConversion from "./LeadConversion";
+
 export const metadata = {
   title: "Thank you | CallByDani",
   robots: { index: false, follow: false },
@@ -8,6 +10,7 @@ export const metadata = {
 export default function ThankYouPage() {
   return (
     <div style={{ background: "#0f1e30", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", padding: 24 }}>
+      <LeadConversion />
       <div style={{ background: "#1a2e4a", border: "1px solid #0ea5e9", borderRadius: 20, padding: "48px 40px", textAlign: "center", maxWidth: 480 }}>
         <div style={{ fontSize: 60, marginBottom: 20 }}>🎉</div>
         <h1 style={{ fontSize: 28, fontWeight: 900, color: "#ffffff", margin: "0 0 12px" }}>Thank you! We received your request.</h1>
