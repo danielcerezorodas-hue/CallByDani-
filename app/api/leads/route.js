@@ -2,7 +2,8 @@
 // POST { email, first_name?, last_name?, phone?, company?, sector?, monthly_calls?, plan?, message?, source? }
 // → { ok: true, notified } o { error }
 import { db } from "../twilio/helpers";
-import { notifyAdmin, escapeHtml } from "../notify";
+import { notifyAdmin, sendEmail, adminEmail, escapeHtml } from "../notify";
+import { buildWelcomeEmail } from "./welcome";
 
 const FIELDS = ["email", "first_name", "last_name", "phone", "company", "sector", "monthly_calls", "plan", "message", "source"];
 const LABELS = {
@@ -37,7 +38,20 @@ export async function POST(req) {
 
   // Si el correo falla, el lead ya quedó guardado: no rompemos el formulario
   const notified = (await notifyAdmin(buildEmail(lead))).status;
+  await sendWelcome(lead);
   return Response.json({ ok: true, notified });
+}
+
+// Welcome email to the lead. Only with a verified sender (SUMMARY_EMAIL_FROM): without it Resend
+// only delivers to the account owner. It never breaks the form: failures are only logged.
+async function sendWelcome(lead) {
+  if (!(process.env.SUMMARY_EMAIL_FROM || "").trim()) return;
+  try {
+    const result = await sendEmail({ to: lead.email, replyTo: adminEmail(), ...buildWelcomeEmail(lead) });
+    if (result.status !== "sent") console.error("Welcome email not sent:", result.status, result.error);
+  } catch (err) {
+    console.error("Welcome email error:", err);
+  }
 }
 
 function buildEmail(lead) {
