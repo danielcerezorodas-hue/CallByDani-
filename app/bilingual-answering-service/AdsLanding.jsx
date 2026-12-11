@@ -213,8 +213,14 @@ export default function AdsLanding() {
         <section style={{ padding: "56px 20px", background: C.navyDark, color: C.white }}>
           <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
             <div style={{ flex: "1 1 220px", display: "flex", justifyContent: "center" }}>
-              <img src="/team/team-portrait.jpg" alt="Members of the CallByDani team" width={900} height={1200} loading="lazy"
-                style={{ width: "100%", maxWidth: 260, height: "auto", aspectRatio: "3 / 4", objectFit: "cover", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+              <figure style={{ margin: 0, width: "100%", maxWidth: 260, textAlign: "center" }}>
+                <img src="/team/founder.jpg" alt="Daniel Cerezo, founder of CallByDani" width={600} height={800} loading="lazy"
+                  style={{ width: "100%", height: "auto", display: "block", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+                <figcaption style={{ marginTop: 10 }}>
+                  <div style={{ fontWeight: 800, fontSize: 16 }}>Daniel Cerezo</div>
+                  <div style={{ color: C.light, fontSize: 13 }}>Founder, CallByDani</div>
+                </figcaption>
+              </figure>
             </div>
             <div style={{ flex: "999 1 320px", minWidth: 0 }}>
               <div style={{ ...eyebrow, color: C.sky }}>WHO WE ARE</div>
@@ -231,9 +237,13 @@ export default function AdsLanding() {
               </div>
             </div>
           </div>
-          <figure style={{ maxWidth: 760, margin: "28px auto 0" }}>
-            <img src="/team/team-lake.jpg" alt="The CallByDani team in Guatemala" width={1200} height={540} loading="lazy"
-              style={{ width: "100%", height: "auto", display: "block", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+          <figure style={{ maxWidth: 760, margin: "32px auto 0" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              <img src="/team/team-portrait.jpg" alt="Members of the CallByDani team" width={900} height={1200} loading="lazy"
+                style={{ flex: "1 1 160px", minWidth: 0, height: 260, objectFit: "cover", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+              <img src="/team/team-lake.jpg" alt="The CallByDani team in Guatemala" width={1200} height={540} loading="lazy"
+                style={{ flex: "3 1 300px", minWidth: 0, height: 260, objectFit: "cover", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+            </div>
             <figcaption style={{ color: C.light, fontSize: 13, textAlign: "center", marginTop: 10 }}>Our team in Guatemala</figcaption>
           </figure>
         </section>
