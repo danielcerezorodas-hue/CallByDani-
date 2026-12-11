@@ -28,6 +28,12 @@ export const AI_RECEPTIONIST_PRICE_ID = price("STRIPE_AI_PRICE_ID", "price_1UPD6
 // En modo real usa el precio de Stripe creado el 11 dic 2026 (producto "Message Answering").
 export const MESSAGES_PRICE_ID = (process.env.STRIPE_MESSAGES_PRICE_ID || "").trim() || (LIVE ? "price_1UlMwIFEsi4h2oDZNhufDaJG" : null);
 
+// Descuento de diciembre: 10% del primer mes al contratar solo Message Answering (cupón creado en Stripe).
+export const MESSAGES_DECEMBER_COUPON = LIVE ? "MESSAGES-DEC10" : null;
+export function isDecember() {
+  return new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "numeric" }) === "12";
+}
+
 // Devuelve el nombre de la variable que falta (o null si están todas)
 export function missingPriceEnv() {
   if (!AGENT_PRICE_ID) return "STRIPE_AGENT_PRICE_ID";

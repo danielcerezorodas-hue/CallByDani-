@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { AGENT_PRICE_ID, SETUP_FEE_PRICE_ID, SETUP_FEE_PER_AGENT, AI_RECEPTIONIST_PRICE_ID, MESSAGES_PRICE_ID, missingPriceEnv } from '../stripe/prices';
+import { AGENT_PRICE_ID, SETUP_FEE_PRICE_ID, SETUP_FEE_PER_AGENT, AI_RECEPTIONIST_PRICE_ID, MESSAGES_PRICE_ID, MESSAGES_DECEMBER_COUPON, isDecember, missingPriceEnv } from '../stripe/prices';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -18,6 +18,8 @@ export async function POST(req) {
         mode: 'subscription',
         ...(email ? { customer_email: email } : {}),
         line_items: [{ price: MESSAGES_PRICE_ID, quantity: 1 }],
+        // Diciembre: 10% de descuento en el primer mes
+        ...(MESSAGES_DECEMBER_COUPON && isDecember() ? { discounts: [{ coupon: MESSAGES_DECEMBER_COUPON }] } : {}),
         metadata: { plan: 'messages' },
         custom_text: { submit: { message: '100 conversations a month are included. Extra conversations are $4.50 each and are billed at the end of the month.' } },
         success_url: `${process.env.NEXT_PUBLIC_URL}/success?session_id={CHECKOUT_SESSION_ID}&plan=messages`,

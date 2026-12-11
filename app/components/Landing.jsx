@@ -60,7 +60,7 @@ const PLANS = [
     tag: "NEW · MESSAGE ANSWERING",
     title: "Your messages, answered",
     desc: "Bilingual agents answer your emails, website chats, texts, WhatsApp and social media messages, Monday to Friday. 100 conversations included.",
-    from: "$450 / month",
+    from: new Date().getMonth() === 11 ? "$450 / month · 10% off your first month in December" : "$450 / month",
   },
 ];
 

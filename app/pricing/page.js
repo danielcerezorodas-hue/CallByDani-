@@ -111,7 +111,7 @@ const FAQ = [
   },
   {
     q: "What is Message Answering?",
-    a: "Our bilingual agents answer your customers' emails, website chats, texts, WhatsApp and Facebook and Instagram messages for you, Monday to Friday from 8 am to 6 pm. It's $450 a month with 100 conversations included, and $4.50 for each extra conversation. Christmas promo: if you hire dedicated agents for your calls, add message answering for only $100 a month per agent.",
+    a: "Our bilingual agents answer your customers' emails, website chats, texts, WhatsApp and Facebook and Instagram messages for you, Monday to Friday from 8 am to 6 pm. It's $450 a month with 100 conversations included, and $4.50 for each extra conversation. In December, get 10% off your first month when you sign up for Message Answering on its own. Christmas promo: if you hire dedicated agents for your calls, add message answering for only $100 a month per agent.",
   },
   {
     q: "How does cancellation work?",
@@ -334,6 +334,11 @@ export default function PricingPage() {
             <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>NEW · MESSAGE ANSWERING</div>
             <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 44, fontWeight: 900, color: C.navy }}>{money(MESSAGE_PLAN.price)}</div>
             <div style={{ color: C.muted, fontSize: 13, marginBottom: 12 }}>per month · {MESSAGE_PLAN.included} conversations included</div>
+            {new Date().getMonth() === 11 && (
+              <div style={{ display: "inline-block", alignSelf: "flex-start", background: "#dcfce7", color: "#15803d", borderRadius: 8, padding: "6px 10px", fontSize: 13, fontWeight: 800, marginBottom: 14 }}>
+                December only: 10% off your first month ({money(MESSAGE_PLAN.price * 0.9)})
+              </div>
+            )}
             <p style={{ color: C.text, fontSize: 14, lineHeight: 1.65, marginBottom: 14 }}>
               We answer your customers' messages for you, so no email, chat or text goes unanswered.
             </p>
