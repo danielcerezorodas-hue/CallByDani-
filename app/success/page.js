@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "../supabase";
+import LineIcon from "../components/LineIcon";
 
 // Mensaje según el plan que se contrató (viene en ?plan=... desde Stripe)
 const MESSAGES = {
   ai_receptionist: {
-    icon: "🤖",
+    icon: "bot",
     title: "Your AI Receptionist is on its way!",
     text: "Your subscription is active. We're setting up your AI receptionist to answer your calls 24/7 in English and Spanish, capture every lead and send you a summary of each call.",
     note: "600 minutes included every month",
@@ -17,7 +18,7 @@ const MESSAGES = {
     ],
   },
   messages: {
-    icon: "💬",
+    icon: "message",
     title: "Message Answering is on its way!",
     text: "Your subscription is active. We're setting up your bilingual team to answer your emails, chats, texts and social media messages.",
     note: "100 conversations included every month",
@@ -28,13 +29,13 @@ const MESSAGES = {
     ],
   },
   agents: {
-    icon: "🎉",
+    icon: "check",
     title: "Welcome to CallByDani!",
     text: "Your subscription is active. Your dedicated bilingual agents are being briefed on your business right now.",
     steps: ["Upload your company documents", "Set your business hours", "Forward your phone number to us"],
   },
   trial: {
-    icon: "🎉",
+    icon: "check",
     title: "Your free week has started!",
     text: "You won't be charged anything for the next 7 days. Your agent is getting to know your business, and if you decide to stay, your first month and setup fee are charged on day 8.",
     steps: ["Upload your company documents", "Set your business hours", "Forward your phone number to us"],
@@ -118,7 +119,7 @@ export default function SuccessPage() {
         background: "#1a2e4a", border: "1px solid #0ea5e9", boxSizing: "border-box",
         borderRadius: 20, padding: "clamp(32px, 6vw, 48px) clamp(22px, 5vw, 40px)", textAlign: "center", maxWidth: 480, width: "100%"
       }}>
-        <div style={{ fontSize: 60, marginBottom: 20 }}>{m.icon}</div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}><LineIcon name={m.icon} size={56} color="#38bdf8" stroke={1.6} /></div>
         <div style={{ fontSize: 28, fontWeight: 900, color: "#ffffff", marginBottom: 12, lineHeight: 1.2 }}>
           {m.title}
         </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { saveLead, isValidEmail } from "../leads";
 import { trackConversion } from "../ads";
 import ChatWidget, { ContactChatButton } from "../components/ChatWidget";
+import { IconBadge } from "../components/LineIcon";
 
 const C = {
   navy: "#1a2e4a",
@@ -74,14 +75,14 @@ function hourly(price) {
 }
 
 const INCLUDED = [
-  { icon: "📞", title: "Unlimited calls", desc: "Every call during your agent's shift. No per-minute charges, no surprises." },
-  { icon: "💰", title: "Sales", desc: "Your agent sells your products and services, not just takes messages." },
-  { icon: "📅", title: "Appointments & calendar", desc: "Books, confirms and reschedules directly on your calendar." },
-  { icon: "🎯", title: "Lead generation", desc: "Captures and qualifies every caller so no opportunity slips away." },
-  { icon: "🌎", title: "Bilingual EN/ES", desc: "Your customers are served in the language they're most comfortable with." },
-  { icon: "🤖", title: "AI copilot", desc: "Trained on your prices, policies and services to give the right answer every time." },
-  { icon: "🎙️", title: "Call recordings", desc: "Every call recorded so you can review quality anytime." },
-  { icon: "📋", title: "Instant summaries", desc: "A summary of every call sent to your email or WhatsApp." },
+  { icon: "phone", title: "Unlimited calls", desc: "Every call during your agent's shift. No per-minute charges, no surprises." },
+  { icon: "dollar", title: "Sales", desc: "Your agent sells your products and services, not just takes messages." },
+  { icon: "calendar", title: "Appointments & calendar", desc: "Books, confirms and reschedules directly on your calendar." },
+  { icon: "target", title: "Lead generation", desc: "Captures and qualifies every caller so no opportunity slips away." },
+  { icon: "globe", title: "Bilingual EN/ES", desc: "Your customers are served in the language they're most comfortable with." },
+  { icon: "bot", title: "AI copilot", desc: "Trained on your prices, policies and services to give the right answer every time." },
+  { icon: "mic", title: "Call recordings", desc: "Every call recorded so you can review quality anytime." },
+  { icon: "clipboard", title: "Instant summaries", desc: "A summary of every call sent to your email or WhatsApp." },
 ];
 
 const FAQ = [
@@ -442,7 +443,7 @@ export default function PricingPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
             {INCLUDED.map((f, i) => (
               <div key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px" }}>
-                <div style={{ fontSize: 28, marginBottom: 12 }}>{f.icon}</div>
+                <IconBadge name={f.icon} />
                 <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 6 }}>{f.title}</div>
                 <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.6 }}>{f.desc}</div>
               </div>

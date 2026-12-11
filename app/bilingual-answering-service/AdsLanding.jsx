@@ -266,10 +266,11 @@ export default function AdsLanding() {
               <div style={{ background: C.white, border: `2px solid ${C.blue}`, borderRadius: 20, padding: "28px 24px" }}>
                 <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 8 }}>DEDICATED BILINGUAL AGENT</div>
                 <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 42, fontWeight: 900, color: C.navy }}>
-                  <span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}>from </span>$1,550<span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}> /agent/month</span>
+                  $1,997<span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}> /month</span>
                 </div>
                 <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>
                   A real person who works only for your business, 8 hours a day, Monday to Friday. Unlimited calls during their shift.
+                  With 2–3 agents it's $1,697 per agent, and $1,550 per agent with 4 or more.
                 </p>
               </div>
             </div>
