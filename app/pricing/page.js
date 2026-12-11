@@ -83,7 +83,7 @@ const FAQ = [
   },
   {
     q: "How does the free first week work?",
-    a: "Your first 7 days are on us, with no obligation to continue. That week your agent starts answering your calls while we train them on your business, and you don't pay anything for the training. If you decide to stay, you pay a one-time setup fee plus your first month.",
+    a: "Your first week is a free launch week. Monday is onboarding (our policies, your policies and security), Tuesday is training with mock calls, Wednesday your agent takes their first supervised live calls, and Thursday and Friday they answer your calls with feedback every two hours. The next Monday they answer on their own. If your business needs more training time, any additional week is billed to you.",
   },
   {
     q: "How does billing work with the free first week?",
@@ -393,7 +393,7 @@ export default function PricingPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 16 }}>
             {[
-              { n: "01", title: "Free training week", desc: "Your agent starts answering your calls for 7 days, on us. We use this week to train them on your business." },
+              { n: "01", title: "Free launch week", desc: "We onboard and train your agent on your business, with mock calls and supervised live calls. The next Monday they answer on their own." },
               { n: "02", title: "Setup & first month", desc: "Happy with the results? Pay a one-time setup fee and your first month to keep your agent." },
               { n: "03", title: "Grow your team", desc: "Add agents as your business grows. Your price per agent drops automatically." },
             ].map((s, i) => (
