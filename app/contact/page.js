@@ -76,7 +76,8 @@ export default function ContactPage() {
   }
 
   return (
-    <div style={{ background: "#0f1e30", minHeight: "100vh", fontFamily: "'DM Sans', sans-serif", color: "#ffffff", padding: "60px 24px" }}>
+    <div style={{ background: "#0f1e30", minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', sans-serif", color: "#ffffff", padding: "60px 24px" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <div style={{ maxWidth: 640, margin: "0 auto" }}>
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 48 }}>

@@ -65,7 +65,7 @@ const BUSINESS_TYPES = [
   "Restaurant", "Executive / CEO", "E-commerce", "Construction", "Insurance", "Other",
 ];
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap";
 
 export default function AdsLanding() {
   const router = useRouter();
@@ -106,7 +106,7 @@ export default function AdsLanding() {
   }
 
   const eyebrow = { color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 10 };
-  const h2 = { fontFamily: "'Playfair Display', serif", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 900, lineHeight: 1.15 };
+  const h2 = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 900, lineHeight: 1.15 };
   const input = {
     width: "100%", background: C.white, border: `1px solid ${C.border}`, borderRadius: 10, color: C.text,
     padding: "14px 14px", fontSize: 16, outline: "none", fontFamily: "inherit",
@@ -114,7 +114,7 @@ export default function AdsLanding() {
   const label = { display: "block", color: C.muted, fontSize: 11, fontWeight: 700, letterSpacing: 1, marginBottom: 6 };
 
   return (
-    <div style={{ background: C.white, fontFamily: "'DM Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
+    <div style={{ background: C.white, fontFamily: "'Plus Jakarta Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
       <link href={FONTS} rel="stylesheet" />
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -136,7 +136,7 @@ export default function AdsLanding() {
         <nav style={{ background: C.navyDark, padding: "0 20px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <div style={{ width: 34, height: 34, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="phone" size={18} color={C.white} /></div>
-            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 19, color: C.white }}>CallByDani</span>
+            <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 19, color: C.white }}>CallByDani</span>
           </a>
           <a href={`tel:${PHONE}`} aria-label={`Call ${PHONE_LABEL}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.blue, color: C.white, borderRadius: 10, padding: "9px 14px", fontWeight: 800, fontSize: 14, textDecoration: "none" }}>
             <Icon name="phone" size={16} /> <span className="nav-call-label">{PHONE_LABEL}</span>
@@ -147,7 +147,7 @@ export default function AdsLanding() {
         <section style={{ background: `linear-gradient(160deg, ${C.navyDark} 0%, ${C.navyLight} 100%)`, padding: "48px 20px 56px", textAlign: "center" }}>
           <div style={{ maxWidth: 680, margin: "0 auto" }}>
             <div style={{ ...eyebrow, color: C.sky }}>ENGLISH & SPANISH · FOR US BUSINESSES</div>
-            <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 8vw, 56px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 18 }}>
+            <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(34px, 8vw, 56px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 18 }}>
               Bilingual call answering<br />
               <span style={{ fontStyle: "italic", color: C.sky }}>for your business.</span>
             </h1>
@@ -212,7 +212,7 @@ export default function AdsLanding() {
         <section style={{ padding: "56px 20px", background: C.navyDark, color: C.white }}>
           <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
             <div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <div aria-hidden="true" style={{ width: 112, height: 112, borderRadius: "50%", background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 40 }}>DC</div>
+              <div aria-hidden="true" style={{ width: 112, height: 112, borderRadius: "50%", background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 40 }}>DC</div>
               <div style={{ fontWeight: 800, fontSize: 16 }}>Daniel Cerezo</div>
               <div style={{ color: C.light, fontSize: 13 }}>Founder, CallByDani</div>
             </div>
@@ -243,14 +243,14 @@ export default function AdsLanding() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
               <div style={{ background: C.navyDark, color: C.white, borderRadius: 20, padding: "28px 24px" }}>
                 <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 8 }}>AI RECEPTIONIST</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 42, fontWeight: 900 }}>$197<span style={{ fontSize: 16, fontWeight: 600, color: C.light }}> /month</span></div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 42, fontWeight: 900 }}>$197<span style={{ fontSize: 16, fontWeight: 600, color: C.light }}> /month</span></div>
                 <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>
                   Answers 24/7 in English and Spanish, nights, weekends and holidays included. 600 minutes included.
                 </p>
               </div>
               <div style={{ background: C.white, border: `2px solid ${C.blue}`, borderRadius: 20, padding: "28px 24px" }}>
                 <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 8 }}>DEDICATED BILINGUAL AGENT</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 42, fontWeight: 900, color: C.navy }}>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 42, fontWeight: 900, color: C.navy }}>
                   <span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}>from </span>$1,550<span style={{ fontSize: 16, fontWeight: 600, color: C.muted }}> /agent/month</span>
                 </div>
                 <p style={{ color: C.muted, fontSize: 14, lineHeight: 1.6, marginTop: 10 }}>

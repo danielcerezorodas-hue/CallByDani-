@@ -100,8 +100,9 @@ export default function SuccessPage() {
     <div style={{
       background: "#0f1e30", minHeight: "100vh", padding: "24px 16px", boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center",
-      fontFamily: "'DM Sans', sans-serif"
+      fontFamily: "'Plus Jakarta Sans', sans-serif"
     }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <div style={{
         background: "#1a2e4a", border: "1px solid #0ea5e9", boxSizing: "border-box",
         borderRadius: 20, padding: "clamp(32px, 6vw, 48px) clamp(22px, 5vw, 40px)", textAlign: "center", maxWidth: 480, width: "100%"

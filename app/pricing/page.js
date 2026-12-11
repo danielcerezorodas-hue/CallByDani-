@@ -189,22 +189,22 @@ export default function PricingPage() {
   }
 
   const eyebrow = { color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 };
-  const h2 = { fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, lineHeight: 1.15 };
+  const h2 = { fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, lineHeight: 1.15 };
   const stepBtn = {
     width: 44, height: 44, borderRadius: 12, border: `1px solid ${C.border}`, background: C.white,
     color: C.navy, fontSize: 22, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
   };
 
   return (
-    <div style={{ background: C.white, fontFamily: "'DM Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <div style={{ background: C.white, fontFamily: "'Plus Jakarta Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <style>{`* { box-sizing: border-box; margin: 0; padding: 0; }`}</style>
 
       {/* TOP BAR */}
       <nav style={{ background: C.navyDark, padding: "0 24px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <div style={{ width: 36, height: 36, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>☎</div>
-          <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 20, color: C.white }}>CallByDani</span>
+          <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 20, color: C.white }}>CallByDani</span>
         </a>
         <a href="/contact" style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Talk to Sales</a>
       </nav>
@@ -213,7 +213,7 @@ export default function PricingPage() {
       <section style={{ background: `linear-gradient(160deg, ${C.navyDark} 0%, ${C.navyLight} 100%)`, padding: "72px 24px 96px", textAlign: "center" }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
           <div style={{ ...eyebrow, color: C.sky }}>PRICING</div>
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(34px, 5.5vw, 56px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 20 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(34px, 5.5vw, 56px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 20 }}>
             One price per agent.<br /><span style={{ fontStyle: "italic", color: C.sky }}>Unlimited calls.</span>
           </h1>
           <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "clamp(15px, 2vw, 18px)", lineHeight: 1.7 }}>
@@ -234,7 +234,7 @@ export default function PricingPage() {
           }}>
             <div style={{ position: "absolute", top: 18, right: 18, background: `${C.sky}22`, color: C.sky, borderRadius: 20, padding: "3px 12px", fontSize: 10, fontWeight: 800, letterSpacing: 1 }}>NEW · AI</div>
             <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>AI RECEPTIONIST</div>
-            <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 44, fontWeight: 900 }}>{money(AI_PLAN.price)}</div>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 44, fontWeight: 900 }}>{money(AI_PLAN.price)}</div>
             <div style={{ color: C.light, fontSize: 13, marginBottom: 16 }}>per month</div>
             <ul style={{ listStyle: "none", flex: 1, marginBottom: 20 }}>
               {AI_PLAN.features.map(f => (
@@ -266,7 +266,7 @@ export default function PricingPage() {
                   <div style={{ position: "absolute", top: 18, right: 18, background: C.blue, color: C.white, borderRadius: 20, padding: "3px 12px", fontSize: 10, fontWeight: 800, letterSpacing: 1 }}>POPULAR</div>
                 )}
                 <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>{t.label.toUpperCase()}</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 44, fontWeight: 900, color: C.navy }}>{money(t.price)}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 44, fontWeight: 900, color: C.navy }}>{money(t.price)}</div>
                 <div style={{ color: C.muted, fontSize: 13, marginBottom: 12 }}>per agent / month</div>
                 <div style={{ display: "inline-block", background: `${C.blue}12`, color: C.navy, borderRadius: 8, padding: "5px 10px", fontSize: 13, fontWeight: 700, marginBottom: 14 }}>
                   Only {hourly(t.price)} per hour
@@ -312,7 +312,7 @@ export default function PricingPage() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 20, marginBottom: 28 }}>
             <button onClick={() => changeAgents(-1)} aria-label="Remove agent" style={stepBtn}>−</button>
             <div style={{ minWidth: 110 }}>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 56, fontWeight: 900, lineHeight: 1 }}>{agents}</div>
+              <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 56, fontWeight: 900, lineHeight: 1 }}>{agents}</div>
               <div style={{ color: C.light, fontSize: 13, marginTop: 6 }}>{agents === 1 ? "agent" : "agents"}</div>
             </div>
             <button onClick={() => changeAgents(1)} aria-label="Add agent" style={stepBtn}>+</button>
@@ -339,7 +339,7 @@ export default function PricingPage() {
 
           <button onClick={startTrial} disabled={loading !== null} style={{
             width: "100%", maxWidth: 420, background: C.blue, color: C.white, border: "none", borderRadius: 12,
-            padding: "16px 0", fontWeight: 900, fontSize: 16, cursor: loading ? "not-allowed" : "pointer", fontFamily: "'Playfair Display', serif",
+            padding: "16px 0", fontWeight: 900, fontSize: 16, cursor: loading ? "not-allowed" : "pointer", fontFamily: "'Plus Jakarta Sans', sans-serif",
             boxShadow: `0 0 40px ${C.blue}40`,
           }}>
             {loading === "trial" ? "Loading..." : "Start My Free Week →"}
@@ -398,7 +398,7 @@ export default function PricingPage() {
             ].map((s, i) => (
               <div key={i} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 18, padding: "30px 26px" }}>
                 <div style={{ color: C.blue, fontSize: 10, fontWeight: 800, letterSpacing: 1.5, marginBottom: 12 }}>STEP {s.n}</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: C.navy, marginBottom: 10 }}>{s.title}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 20, fontWeight: 700, color: C.navy, marginBottom: 10 }}>{s.title}</div>
                 <div style={{ color: C.muted, fontSize: 14, lineHeight: 1.7 }}>{s.desc}</div>
               </div>
             ))}
