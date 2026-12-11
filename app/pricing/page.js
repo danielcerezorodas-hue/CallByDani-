@@ -28,6 +28,22 @@ const TIERS = [
   { min: 4, max: Infinity, price: 1550, label: "4+ agents", note: "Save $447 per agent · Extended coverage" },
 ];
 
+// Plan de mensajes (contestamos correos, chat, SMS, WhatsApp y redes). Todavía no está en Stripe: se contrata por /contact.
+const MESSAGE_PLAN = {
+  price: 450,
+  included: 100,
+  extra: 4.5,
+  features: [
+    "Email, website chat, SMS/text, WhatsApp, Facebook & Instagram messages",
+    "Answered by real bilingual agents, in English & Spanish",
+    "100 conversations included",
+    "$4.50 per extra conversation",
+    "Monday to Friday, 8 am – 6 pm",
+  ],
+};
+// Promoción de Navidad: mensajes incluidos por $100 extra al mes por cada agente de llamadas.
+const XMAS_MESSAGES_ADDON = 100;
+
 // Plan de IA (precio fijo). Si cambias el precio, cámbialo también en Stripe.
 const AI_PLAN = {
   price: 197,
@@ -94,6 +110,10 @@ const FAQ = [
     a: "Yes. Start with one agent and add more whenever your call volume grows. Your price per agent drops automatically when you reach the next tier.",
   },
   {
+    q: "What is Message Answering?",
+    a: "Our bilingual agents answer your customers' emails, website chats, texts, WhatsApp and Facebook and Instagram messages for you, Monday to Friday from 8 am to 6 pm. It's $450 a month with 100 conversations included, and $4.50 for each extra conversation. Christmas promo: if you hire dedicated agents for your calls, add message answering for only $100 a month per agent.",
+  },
+  {
     q: "How does cancellation work?",
     a: "Plans with dedicated agents end at the close of a billing month, and we need at least 30 days' notice. For example, if your billing month ends on June 30, let us know by May 31 and your last month of service will be June. The AI Receptionist plan can be canceled anytime and stays active until the end of your current billing month.",
   },
@@ -104,6 +124,7 @@ export default function PricingPage() {
   const [loading, setLoading] = useState(null); // qué botón está cargando
   const [checkoutError, setCheckoutError] = useState("");
   const [aiError, setAiError] = useState("");
+  const [msgError, setMsgError] = useState("");
   const [openFaq, setOpenFaq] = useState(null);
 
   const [email, setEmail] = useState("");
@@ -151,14 +172,16 @@ export default function PricingPage() {
   }
 
   // Plan AI Receptionist: suscripción fija, sin cantidad de agentes
-  async function subscribeAI() {
-    setLoading("ai");
+  async function subscribeAI(plan = "ai_receptionist") {
+    setLoading(plan === "messages" ? "messages" : "ai");
     setAiError("");
+    setMsgError("");
+    const showError = plan === "messages" ? setMsgError : setAiError;
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: "ai_receptionist" }),
+        body: JSON.stringify({ plan }),
       });
       const data = await res.json();
       if (data.url) {
@@ -166,9 +189,9 @@ export default function PricingPage() {
         window.location.href = data.url;
         return;
       }
-      setAiError("Checkout error: " + (data.error || "unknown"));
+      showError("Checkout error: " + (data.error || "unknown"));
     } catch (err) {
-      setAiError("Something went wrong. Please try again.");
+      showError("Something went wrong. Please try again.");
     }
     setLoading(null);
   }
@@ -244,7 +267,7 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
-            <button onClick={subscribeAI} disabled={loading !== null} style={{
+            <button onClick={() => subscribeAI()} disabled={loading !== null} style={{
               width: "100%", padding: "13px 0", borderRadius: 12, fontWeight: 800, fontSize: 14, fontFamily: "inherit",
               cursor: loading ? "not-allowed" : "pointer", background: C.white, color: C.navyDark, border: "none",
             }}>
@@ -303,6 +326,47 @@ export default function PricingPage() {
       <p style={{ textAlign: "center", fontSize: 14, marginTop: 10, padding: "0 24px" }}>
         Need 24/7 coverage, custom hours or a large team? <a href="/contact?quote=1" style={{ color: C.blue, fontWeight: 700 }}>Get a free custom quote →</a>
       </p>
+
+      {/* MESSAGE ANSWERING */}
+      <section id="messages" style={{ padding: "56px 24px 0" }}>
+        <div style={{ maxWidth: 1140, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
+          <div style={{ background: C.white, border: `2px solid ${C.border}`, borderRadius: 20, padding: "30px 26px", display: "flex", flexDirection: "column", boxShadow: "0 8px 30px rgba(15,30,48,0.08)" }}>
+            <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>NEW · MESSAGE ANSWERING</div>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 44, fontWeight: 900, color: C.navy }}>{money(MESSAGE_PLAN.price)}</div>
+            <div style={{ color: C.muted, fontSize: 13, marginBottom: 12 }}>per month · {MESSAGE_PLAN.included} conversations included</div>
+            <p style={{ color: C.text, fontSize: 14, lineHeight: 1.65, marginBottom: 14 }}>
+              We answer your customers' messages for you, so no email, chat or text goes unanswered.
+            </p>
+            <ul style={{ listStyle: "none", flex: 1, marginBottom: 20 }}>
+              {MESSAGE_PLAN.features.map(f => (
+                <li key={f} style={{ display: "flex", gap: 8, fontSize: 13, lineHeight: 1.5, marginBottom: 8, color: C.text }}>
+                  <span style={{ color: C.green, fontWeight: 900 }}>✓</span>{f}
+                </li>
+              ))}
+            </ul>
+            <button onClick={() => subscribeAI("messages")} disabled={loading !== null} style={{
+              width: "100%", padding: "13px 0", borderRadius: 12, fontWeight: 800, fontSize: 14, fontFamily: "inherit",
+              cursor: loading ? "not-allowed" : "pointer", background: C.white, color: C.navy, border: `1.5px solid ${C.navy}`,
+            }}>
+              {loading === "messages" ? "Loading..." : "Subscribe — Message Answering →"}
+            </button>
+            {msgError && <div style={{ color: "#dc2626", fontSize: 12, marginTop: 10 }}>⚠ {msgError}</div>}
+          </div>
+          <div style={{ background: "linear-gradient(160deg, #b91c1c, #7f1d1d)", color: C.white, borderRadius: 20, padding: "30px 26px", display: "flex", flexDirection: "column", border: "2px solid #15803d" }}>
+            <div style={{ color: "#fecaca", fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>CHRISTMAS PROMO</div>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 26, fontWeight: 900, lineHeight: 1.2, marginBottom: 12 }}>
+              Add message answering to any agent plan for only {money(XMAS_MESSAGES_ADDON)}/month per agent
+            </div>
+            <p style={{ color: "rgba(255,255,255,0.88)", fontSize: 14, lineHeight: 1.65, flex: 1, marginBottom: 20 }}>
+              Hire dedicated agents for your calls and they'll also answer your emails, chats, texts and social media messages,
+              in English and Spanish. Just {money(XMAS_MESSAGES_ADDON)} extra per month for each agent you hire.
+            </p>
+            <a href="/contact?plan=messages-xmas" style={{ display: "block", textAlign: "center", padding: "13px 0", borderRadius: 12, fontWeight: 800, fontSize: 14, textDecoration: "none", background: C.white, color: "#7f1d1d" }}>
+              Claim the Christmas promo →
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* CALCULATOR */}
       <section style={{ padding: "44px 24px 0" }}>

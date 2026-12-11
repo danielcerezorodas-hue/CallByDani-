@@ -38,6 +38,7 @@ const SERVICES = [
   { icon: "phone", title: "We answer your calls", desc: "Your business number is answered live, in English or Spanish, with your company's name and greeting." },
   { icon: "calendar", title: "We book appointments", desc: "Consultations, service visits, estimates and reservations go straight onto your calendar." },
   { icon: "target", title: "We capture & qualify leads", desc: "Every caller's name, number and need is recorded, so your team only calls back the ones ready to buy." },
+  { icon: "message", title: "We answer your messages", desc: "Emails, website chats, texts, WhatsApp and social media messages answered for you, in English or Spanish." },
   { icon: "dollar", title: "We sell for you", desc: "Your agent knows your products, prices and promotions, and turns questions into sales." },
 ];
 
@@ -54,6 +55,12 @@ const PLANS = [
     title: "24/7 AI voice receptionist",
     desc: "An AI receptionist that answers in English and Spanish, day and night, weekends and holidays included. Perfect for after-hours calls.",
     from: "$197 / month",
+  },
+  {
+    tag: "NEW · MESSAGE ANSWERING",
+    title: "Your messages, answered",
+    desc: "Bilingual agents answer your emails, website chats, texts, WhatsApp and social media messages, Monday to Friday. 100 conversations included.",
+    from: "$450 / month",
   },
 ];
 
@@ -179,6 +186,7 @@ const XMAS = {
   phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
   calendar: "M3 5h18v16H3zM16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2",
   target: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  message: "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12zM8.5 10.5h7M8.5 14h4.5",
   dollar: "M12 2v20M17 6.5c-.8-1.5-2.6-2.5-5-2.5-3 0-5 1.5-5 3.8 0 5.2 10 2.6 10 8 0 2.3-2 3.7-5 3.7-2.6 0-4.5-1.1-5.3-2.8",
 };
 
@@ -393,7 +401,7 @@ export default function LandingPage() {
                 Give your business the gift of never missing a call.
               </div>
               <div style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, marginTop: 2 }}>
-                We answer in English & Spanish while you're busy wrapping presents.
+                Christmas promo: add message answering to any agent plan for only $100/month per agent.
               </div>
             </div>
             <button onClick={() => window.location.href = "/pricing"} style={{
@@ -427,7 +435,7 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             {PLANS.map((p, i) => (
               <div key={i} style={{ background: `linear-gradient(160deg, ${C.navyDark}, ${C.navyLight})`, borderRadius: 18, padding: "28px 26px", color: C.white, display: "flex", flexDirection: "column" }}>
                 <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>{p.tag}</div>

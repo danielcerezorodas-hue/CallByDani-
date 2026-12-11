@@ -22,6 +22,12 @@ export const SETUP_FEE_PER_AGENT = 297; // solo para mostrarlo en el checkout: d
 // Plan "AI Receptionist" ($197/mes, precio fijo, cantidad 1)
 export const AI_RECEPTIONIST_PRICE_ID = price("STRIPE_AI_PRICE_ID", "price_1UPD6DJxvEA4yBLNVyyOgbqP");
 
+// Plan "Message Answering" ($450/mes, 100 conversaciones incluidas). Sin precio de prueba.
+// Las conversaciones extra ($4.50 c/u, producto "Extra message conversation") se cobran aparte en una factura.
+// Promo de Navidad: producto "Message Answering add-on (Christmas promo)", $100/mes por agente; se agrega a mano a la suscripción.
+// En modo real usa el precio de Stripe creado el 11 dic 2026 (producto "Message Answering").
+export const MESSAGES_PRICE_ID = (process.env.STRIPE_MESSAGES_PRICE_ID || "").trim() || (LIVE ? "price_1UlMwIFEsi4h2oDZNhufDaJG" : null);
+
 // Devuelve el nombre de la variable que falta (o null si están todas)
 export function missingPriceEnv() {
   if (!AGENT_PRICE_ID) return "STRIPE_AGENT_PRICE_ID";
