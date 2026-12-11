@@ -233,6 +233,7 @@ export default function LandingPage() {
     { label: "Free week", href: "#free-week" },
     { label: "Why bilingual", href: "#why-bilingual" },
     { label: "Who it's for", href: "#who" },
+    { label: "About us", href: "/about" },
     { label: "Pricing", href: "/pricing" },
     { label: "Contact", href: "/contact" },
   ];
@@ -717,7 +718,7 @@ export default function LandingPage() {
           </div>
           <div style={{ color: "rgba(255,255,255,0.3)", fontSize: 12 }}>© 2026 CallByDani · All rights reserved</div>
           <div style={{ display: "flex", gap: 20 }}>
-            {["Privacy", "Terms", "Contact"].map(l => (
+            {["About", "Privacy", "Terms", "Contact"].map(l => (
               <a key={l} href={`/${l.toLowerCase()}`} style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, textDecoration: "none" }}>{l}</a>
             ))}
           </div>
