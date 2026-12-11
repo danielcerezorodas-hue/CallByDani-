@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveLead, isValidEmail } from "../leads";
 import { trackConversion } from "../ads";
+import ChatWidget, { ContactChatButton } from "../components/ChatWidget";
 
 const C = {
   navy: "#1a2e4a",
@@ -455,6 +456,9 @@ export default function PricingPage() {
           )}
         </div>
       </section>
+
+      <ContactChatButton />
+      <ChatWidget bubble={false} />
 
       {/* FOOTER */}
       <footer style={{ background: C.navyDark, padding: "28px 24px", textAlign: "center", color: "rgba(255,255,255,0.35)", fontSize: 12 }}>

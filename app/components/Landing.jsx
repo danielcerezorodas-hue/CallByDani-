@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { saveLead, isValidEmail } from "../leads";
+import ChatWidget from "./ChatWidget";
 
 const C = {
   navy: "#1a2e4a",
@@ -713,6 +714,7 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+      <ChatWidget />
     </div>
   );
 }

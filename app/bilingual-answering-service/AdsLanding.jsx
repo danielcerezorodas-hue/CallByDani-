@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { saveLead, isValidEmail } from "../leads";
+import ChatWidget from "../components/ChatWidget";
 
 const C = {
   navy: "#1a2e4a",
@@ -360,6 +361,7 @@ export default function AdsLanding() {
       }}>
         <Icon name="phone" size={18} /> Call now · {PHONE_LABEL}
       </a>
+      <ChatWidget mobileBottom={84} />
     </div>
   );
 }

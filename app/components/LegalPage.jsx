@@ -1,4 +1,6 @@
 // Diseño compartido de las páginas legales (/privacy y /terms).
+import ChatWidget, { ContactChatButton } from "./ChatWidget";
+
 const C = {
   navyDark: "#0f1e30",
   navy: "#1a2e4a",
@@ -44,6 +46,8 @@ export default function LegalPage({ title, updated, children }) {
           Questions? Contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or {CONTACT_PHONE}.
         </div>
       </main>
+      <ContactChatButton />
+      <ChatWidget bubble={false} />
     </div>
   );
 }

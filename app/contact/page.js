@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { saveLead, isValidEmail } from "../leads";
+import ChatWidget, { ContactChatButton } from "../components/ChatWidget";
 
 const BUSINESS_TYPES = [
   "Auto Dealer",
@@ -170,6 +171,8 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <div style={{ margin: "40px -24px -60px" }}><ContactChatButton dark /></div>
+      <ChatWidget bubble={false} />
     </div>
   );
 }
