@@ -214,7 +214,7 @@ export default function AdsLanding() {
           <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
             <div style={{ flex: "1 1 220px", display: "flex", justifyContent: "center" }}>
               <figure style={{ margin: 0, width: "100%", maxWidth: 260, textAlign: "center" }}>
-                <img src="/team/founder.jpg" alt="Daniel Cerezo, founder of CallByDani" width={600} height={800} loading="lazy"
+                <img src="/team/founder.jpg" alt="Daniel Cerezo, founder of CallByDani" width={900} height={1195} loading="lazy"
                   style={{ width: "100%", height: "auto", display: "block", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
                 <figcaption style={{ marginTop: 10 }}>
                   <div style={{ fontWeight: 800, fontSize: 16 }}>Daniel Cerezo</div>
