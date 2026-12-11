@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { saveLead, isValidEmail } from "../leads";
 import ChatWidget from "./ChatWidget";
+import LineIcon, { IconBadge } from "./LineIcon";
 
 const C = {
   navy: "#1a2e4a",
@@ -48,7 +49,7 @@ const PLANS = [
     tag: "DEDICATED AGENT",
     title: "A real bilingual person",
     desc: "A dedicated agent who works only for your business, 8 hours a day, Monday to Friday. Add more agents for longer hours, up to 24/7 coverage with 5 or more.",
-    from: "From $1,550 / agent / month",
+    from: "$1,997 / month for 1 agent · as low as $1,550 per agent with 4+",
   },
   {
     tag: "AI RECEPTIONIST",
@@ -90,10 +91,10 @@ const FACTS = [
 ];
 
 const WHY_REASONS = [
-  { icon: "🤝", title: "Customers buy from people they understand", desc: "When a caller can explain what they need in their own language, they trust you faster and are more likely to buy." },
-  { icon: "📈", title: "Reach a market your competitors miss", desc: "Many businesses can't serve Spanish-speaking callers well. Being the one that can is a real advantage." },
-  { icon: "✅", title: "Fewer mistakes, fewer lost calls", desc: "No language barrier means fewer misunderstandings, fewer hang-ups and fewer missed appointments." },
-  { icon: "💸", title: "No need to hire bilingual staff", desc: "Get bilingual coverage without recruiting, training or paying benefits for a new employee." },
+  { icon: "users", title: "Customers buy from people they understand", desc: "When a caller can explain what they need in their own language, they trust you faster and are more likely to buy." },
+  { icon: "trending", title: "Reach a market your competitors miss", desc: "Many businesses can't serve Spanish-speaking callers well. Being the one that can is a real advantage." },
+  { icon: "check", title: "Fewer mistakes, fewer lost calls", desc: "No language barrier means fewer misunderstandings, fewer hang-ups and fewer missed appointments." },
+  { icon: "wallet", title: "No need to hire bilingual staff", desc: "Get bilingual coverage without recruiting, training or paying benefits for a new employee." },
 ];
 
 // Testimonios de clientes reales. Añade aquí: { quote: "...", name: "Nombre", company: "Empresa" }.
@@ -102,7 +103,7 @@ const TESTIMONIALS = [];
 
 const SECTORS = [
   {
-    icon: "🚗", name: "Auto Dealers", desc: "Turn every call into a showroom visit",
+    icon: "car", name: "Auto Dealers", desc: "Turn every call into a showroom visit",
     points: [
       "Book test drives and service appointments",
       "Answer inventory and financing questions in EN/ES",
@@ -111,7 +112,7 @@ const SECTORS = [
     ],
   },
   {
-    icon: "⚖️", name: "Law Firms", desc: "Screen leads, schedule consults",
+    icon: "scale", name: "Law Firms", desc: "Screen leads, schedule consults",
     points: [
       "Screen new cases with your intake questions",
       "Schedule consultations on your calendar",
@@ -120,7 +121,7 @@ const SECTORS = [
     ],
   },
   {
-    icon: "🏠", name: "Real Estate", desc: "Confirm showings on the go",
+    icon: "home", name: "Real Estate", desc: "Confirm showings on the go",
     points: [
       "Answer listing questions 24/7",
       "Schedule and confirm showings",
@@ -129,7 +130,7 @@ const SECTORS = [
     ],
   },
   {
-    icon: "🏥", name: "Medical Clinics", desc: "Reschedule patients after hours",
+    icon: "medical", name: "Medical Clinics", desc: "Reschedule patients after hours",
     points: [
       "Book, confirm and reschedule appointments",
       "Answer hours, location and insurance questions",
@@ -138,7 +139,7 @@ const SECTORS = [
     ],
   },
   {
-    icon: "💼", name: "Executives", desc: "VIP gatekeeper for your time",
+    icon: "briefcase", name: "Executives", desc: "VIP gatekeeper for your time",
     points: [
       "Screen calls and take detailed messages",
       "Manage your calendar and meetings",
@@ -147,7 +148,7 @@ const SECTORS = [
     ],
   },
   {
-    icon: "✨", name: "Other Businesses", desc: "Don't see your industry?",
+    icon: "sparkles", name: "Other Businesses", desc: "Don't see your industry?",
     points: [
       "If your phone rings, we can help",
       "Our AI learns your business from your documents",
@@ -501,7 +502,7 @@ export default function LandingPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
             {WHY_REASONS.map((r, i) => (
               <div key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px" }}>
-                <div style={{ fontSize: 28, marginBottom: 12 }}>{r.icon}</div>
+                <IconBadge name={r.icon} />
                 <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 8 }}>{r.title}</div>
                 <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.7 }}>{r.desc}</div>
               </div>
@@ -580,7 +581,7 @@ export default function LandingPage() {
                 background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px",
                 display: "flex", flexDirection: "column",
               }}>
-                <div style={{ fontSize: 32, marginBottom: 12 }}>{s.icon}</div>
+                <IconBadge name={s.icon} />
                 <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 17, color: C.navy, marginBottom: 6 }}>{s.name}</div>
                 <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.6, flex: 1 }}>{s.desc}</div>
                 <div style={{ color: C.blue, fontSize: 12, fontWeight: 700, marginTop: 16 }}>Learn more ↻</div>
@@ -593,8 +594,8 @@ export default function LandingPage() {
                 background: `linear-gradient(160deg, ${C.navyDark}, ${C.navyLight})`, borderRadius: 16, padding: "22px 22px",
                 display: "flex", flexDirection: "column",
               }}>
-                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 16, color: C.white, marginBottom: 12 }}>
-                  {s.icon} {s.name}
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 16, color: C.white, marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
+                  <LineIcon name={s.icon} size={18} color={C.sky} /> {s.name}
                 </div>
                 <ul style={{ listStyle: "none", flex: 1 }}>
                   {s.points.map((p, j) => (
@@ -631,15 +632,15 @@ export default function LandingPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
             {[
-              { icon: "🤖", title: "AI Copilot", desc: "Agents get real-time suggestions based on your company policies during every call." },
-              { icon: "📋", title: "Instant summaries", desc: "Every call ends with an AI-generated summary sent to your WhatsApp or email." },
-              { icon: "🌎", title: "Bilingual EN/ES", desc: "Agents switch languages seamlessly. Your customers always feel at home." },
-              { icon: "🎓", title: "Training included", desc: "We train your agent on your business during your first week, at no cost to you." },
-              { icon: "📊", title: "Live dashboard", desc: "See every call, every summary, and every agent in real time from your portal." },
-              { icon: "🔒", title: "Secure & compliant", desc: "Your data and your customers' data stay safe and private at all times." },
+              { icon: "bot", title: "AI Copilot", desc: "Agents get real-time suggestions based on your company policies during every call." },
+              { icon: "clipboard", title: "Instant summaries", desc: "Every call ends with an AI-generated summary sent to your WhatsApp or email." },
+              { icon: "globe", title: "Bilingual EN/ES", desc: "Agents switch languages seamlessly. Your customers always feel at home." },
+              { icon: "graduation", title: "Training included", desc: "We train your agent on your business during your first week, at no cost to you." },
+              { icon: "chart", title: "Live dashboard", desc: "See every call, every summary, and every agent in real time from your portal." },
+              { icon: "lock", title: "Secure & compliant", desc: "Your data and your customers' data stay safe and private at all times." },
             ].map((f, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, padding: "24px 22px" }}>
-                <div style={{ fontSize: 28, marginBottom: 12 }}>{f.icon}</div>
+                <IconBadge name={f.icon} dark />
                 <div style={{ fontWeight: 700, fontSize: 15, color: C.white, marginBottom: 8 }}>{f.title}</div>
                 <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 13, lineHeight: 1.7 }}>{f.desc}</div>
               </div>
@@ -697,13 +698,13 @@ export default function LandingPage() {
           <div style={{ marginTop: 44, paddingTop: 32, borderTop: `1px solid ${C.border}` }}>
             <div style={{ color: C.muted, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 16 }}>PREFER TO TALK TO A PERSON?</div>
             <a href={`tel:${CONTACT.phone}`} style={{ display: "inline-flex", alignItems: "center", gap: 10, background: C.navy, color: C.white, borderRadius: 12, padding: "13px 24px", fontWeight: 800, fontSize: 18, textDecoration: "none", marginBottom: 20 }}>
-              📞 {CONTACT.phoneLabel}
+              <LineIcon name="phone" size={18} /> {CONTACT.phoneLabel}
             </a>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, textAlign: "left" }}>
               {CONTACT.emails.map(c => (
                 <a key={c.email} href={`mailto:${c.email}`} style={{ display: "block", background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "14px 16px", textDecoration: "none" }}>
                   <div style={{ fontWeight: 800, fontSize: 14, color: C.navy }}>{c.name}</div>
-                  <div style={{ color: C.blue, fontSize: 13, marginTop: 3, wordBreak: "break-all" }}>✉️ {c.email}</div>
+                  <div style={{ color: C.blue, fontSize: 13, marginTop: 3, wordBreak: "break-all" }}>{c.email}</div>
                 </a>
               ))}
             </div>
@@ -719,7 +720,7 @@ export default function LandingPage() {
             <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 15, color: C.white }}>CallByDani.com</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12 }}>
-            <a href={`tel:${CONTACT.phone}`} style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>📞 {CONTACT.phoneLabel}</a>
+            <a href={`tel:${CONTACT.phone}`} style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>{CONTACT.phoneLabel}</a>
             {CONTACT.emails.map(c => (
               <a key={c.email} href={`mailto:${c.email}`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none", wordBreak: "break-all" }}>{c.email}</a>
             ))}
