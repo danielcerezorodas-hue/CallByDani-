@@ -35,10 +35,10 @@ const STATS = [
 
 // Qué hacemos, explicado sin rodeos
 const SERVICES = [
-  { icon: "📞", title: "We answer your calls", desc: "Your business number is answered live, in English or Spanish, with your company's name and greeting." },
-  { icon: "📅", title: "We book appointments", desc: "Test drives, consultations, service visits and showings go straight onto your calendar." },
-  { icon: "🎯", title: "We capture & qualify leads", desc: "Every caller's name, number and need is recorded, so your team only calls back the ones ready to buy." },
-  { icon: "💰", title: "We sell for you", desc: "Your agent knows your products, prices and promotions, and turns questions into sales." },
+  { icon: "phone", title: "We answer your calls", desc: "Your business number is answered live, in English or Spanish, with your company's name and greeting." },
+  { icon: "calendar", title: "We book appointments", desc: "Consultations, service visits, estimates and reservations go straight onto your calendar." },
+  { icon: "target", title: "We capture & qualify leads", desc: "Every caller's name, number and need is recorded, so your team only calls back the ones ready to buy." },
+  { icon: "dollar", title: "We sell for you", desc: "Your agent knows your products, prices and promotions, and turns questions into sales." },
 ];
 
 // Las dos formas de trabajar con nosotros
@@ -58,12 +58,13 @@ const PLANS = [
 ];
 
 // Qué recibes en tu primera semana gratis
+// La semana de arranque (gratis): así se entrena a los agentes antes de contestar solos.
 const FREE_WEEK = [
-  { day: "DAY 1", title: "Quick onboarding", desc: "Tell us how your business works and upload your FAQs, prices and policies. Forward your number and we go live." },
-  { day: "DAYS 1–7", title: "Your calls answered, for free", desc: "A bilingual agent answers your real customer calls while we train them on your business. You pay nothing for the calls or the training." },
-  { day: "EVERY CALL", title: "Recordings & summaries", desc: "Each call is recorded and summarized, and the summary goes to your email or WhatsApp. Watch everything live from your dashboard." },
-  { day: "ALL WEEK", title: "Adjust as you go", desc: "Tell us what to say differently and we update your agent's training right away, so by day 7 they sound like part of your team." },
-  { day: "DAY 8", title: "You decide", desc: "Happy? Your dedicated agent, already trained, starts on day 8. Not for you? Let us know before day 8 and you're never charged." },
+  { day: "MONDAY", title: "Onboarding", desc: "Your agent's induction: our policies, your company's policies and security topics, so they're ready to represent your business." },
+  { day: "TUESDAY", title: "Training with mock calls", desc: "Practice calls based on your business: your processes, your policies and what to do in each situation." },
+  { day: "WEDNESDAY", title: "First live calls", desc: "System training and one hour of supervised practice. Each agent answers two real calls, followed by feedback." },
+  { day: "THURSDAY – FRIDAY", title: "Supervised calls", desc: "Your agent answers your calls with our team's feedback every two hours." },
+  { day: "NEXT MONDAY", title: "On their own", desc: "Your agent answers your calls on their own. Not for you? Let us know before then and you're never charged." },
 ];
 
 // Por qué un call center bilingüe. Datos: U.S. Census Bureau (ACS 2024 vía USAFacts; estimaciones de población 2023).
@@ -174,6 +175,11 @@ const XMAS = {
   snowman: "M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 3.5h6M10 2v1.5h4V2M6.5 12l-3-1.5M17.5 12l3-1.5M12 12.5v.01M12 15.5v.01",
   sleigh: "M2 15.5h14.5a3.5 3.5 0 0 0 3.5-3.5V8.5M3 15.5c0 2 1.2 3 3 3h13a2 2 0 0 0 2-2M6 15.5V10h7.5l2 5.5M20 8.5h2M8 18.5v2M16 18.5v2",
   bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0M12 3V2",
+  // Íconos de servicios
+  phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
+  calendar: "M3 5h18v16H3zM16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17.5h2",
+  target: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  dollar: "M12 2v20M17 6.5c-.8-1.5-2.6-2.5-5-2.5-3 0-5 1.5-5 3.8 0 5.2 10 2.6 10 8 0 2.3-2 3.7-5 3.7-2.6 0-4.5-1.1-5.3-2.8",
 };
 
 function XmasIcon({ name, size, color = "#ffffff", stroke = 1.6, style }) {
@@ -359,7 +365,7 @@ export default function LandingPage() {
             Our agents answer your phone, book appointments, capture leads and sell for you, trained on your business.
           </p>
           <p style={{ color: C.sky, fontSize: 15, fontWeight: 700, marginBottom: 40 }}>
-            Your first week is free: real calls answered + agent training included. <a href="#free-week" style={{ color: C.white }}>See what you get ↓</a>
+            Your first week is free: a launch week to train your agent on your business. <a href="#free-week" style={{ color: C.white }}>See what you get ↓</a>
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 60 }}>
             <button onClick={() => window.location.href = "/pricing"} style={{ background: C.blue, color: C.white, border: "none", borderRadius: 12, padding: "15px 36px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Plus Jakarta Sans', sans-serif", boxShadow: `0 0 40px ${C.blue}40` }}>Start My Free Week →</button>
@@ -412,7 +418,9 @@ export default function LandingPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16, marginBottom: 32 }}>
             {SERVICES.map((s, i) => (
               <div key={i} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "24px 22px" }}>
-                <div style={{ fontSize: 28, marginBottom: 12 }}>{s.icon}</div>
+                <div style={{ width: 44, height: 44, borderRadius: 12, background: C.navyDark, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 14 }}>
+                  <XmasIcon name={s.icon} size={22} color={C.sky} stroke={2} />
+                </div>
                 <div style={{ fontWeight: 800, fontSize: 15, color: C.navy, marginBottom: 8 }}>{s.title}</div>
                 <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.7 }}>{s.desc}</div>
               </div>
@@ -440,10 +448,11 @@ export default function LandingPage() {
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div style={{ display: "inline-block", background: C.greenDim, color: C.xmasGreen, border: `1px solid ${C.green}50`, borderRadius: 20, padding: "5px 16px", fontSize: 12, fontWeight: 800, letterSpacing: 1, marginBottom: 16 }}>$0 FOR YOUR FIRST 7 DAYS</div>
             <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
-              Your first week is <span style={{ fontStyle: "italic", color: C.blue }}>free</span>. Here's what you get.
+              Your launch week is <span style={{ fontStyle: "italic", color: C.blue }}>free</span>. Here's how it works.
             </h2>
             <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, maxWidth: 620, margin: "14px auto 0" }}>
-              This isn't a demo. For 7 days a real bilingual agent answers your real customers, and we train them on your business at no cost.
+              Before your agent answers on their own, we train them on your business for a full week, at no cost to you.
+              If your business needs more training time, any additional week is billed to you.
             </p>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 14 }}>

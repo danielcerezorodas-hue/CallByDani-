@@ -285,8 +285,8 @@ export default function AdsLanding() {
             <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}><Icon name="gift" size={34} color={C.blue} /></div>
             <h2 style={{ ...h2, color: C.navy, marginBottom: 12 }}>Your first week <span style={{ fontStyle: "italic", color: C.blue }}>is on us</span></h2>
             <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.65 }}>
-              With a dedicated agent plan, a bilingual agent answers your real customer calls for 7 days while we train them on your business.
-              You pay nothing for the calls or the training. Not for you? Let us know before day 8 and you're never charged.
+              With a dedicated agent plan, your first week is a free launch week: onboarding, training with mock calls, supervised live calls
+              and feedback, so on the next Monday your agent answers your calls on their own. Not for you? Let us know before then and you're never charged.
             </p>
           </div>
         </section>
