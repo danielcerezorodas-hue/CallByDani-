@@ -94,7 +94,7 @@ const FAQ = [
   },
   {
     q: "How does cancellation work?",
-    a: "There's no long-term contract. Plans with dedicated agents end at the close of a billing month, and we need at least 30 days' notice. For example, if your billing month ends on June 30, let us know by May 31 and your last month of service will be June. The AI Receptionist plan can be canceled anytime and stays active until the end of your current billing month.",
+    a: "Plans with dedicated agents end at the close of a billing month, and we need at least 30 days' notice. For example, if your billing month ends on June 30, let us know by May 31 and your last month of service will be June. The AI Receptionist plan can be canceled anytime and stays active until the end of your current billing month.",
   },
 ];
 
