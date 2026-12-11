@@ -57,7 +57,6 @@ const FAQ = [
   { q: "Does Spanish cost extra?", a: "No. Every plan is bilingual: your callers are answered in English or Spanish at the same price." },
   { q: "Are your agents real people?", a: "With the Dedicated Agent plan, a real bilingual person answers your calls 8 hours a day, Monday to Friday, and our AI receptionist covers the rest. With the AI Receptionist plan, our AI answers 24/7, and if a caller wants a person it takes their details so you can call them back." },
   { q: "Where are your agents?", a: "Our agents are a trained bilingual team in Guatemala, managed by CallByDani from Wilmington, North Carolina." },
-  { q: "Is there a contract?", a: "No long-term contract. Plans are month to month, and you can cancel with 30 days' notice." },
   { q: "How do I get started?", a: "Leave your details or call us. We learn how your business works, set up how calls should be answered, and you forward your calls to us." },
 ];
 
