@@ -211,10 +211,9 @@ export default function AdsLanding() {
         {/* WHO WE ARE */}
         <section style={{ padding: "56px 20px", background: C.navyDark, color: C.white }}>
           <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
-            <div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <div aria-hidden="true" style={{ width: 112, height: 112, borderRadius: "50%", background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 40 }}>DC</div>
-              <div style={{ fontWeight: 800, fontSize: 16 }}>Daniel Cerezo</div>
-              <div style={{ color: C.light, fontSize: 13 }}>Founder, CallByDani</div>
+            <div style={{ flex: "1 1 220px", display: "flex", justifyContent: "center" }}>
+              <img src="/team/team-portrait.jpg" alt="Members of the CallByDani team" width={900} height={1200} loading="lazy"
+                style={{ width: "100%", maxWidth: 260, height: "auto", aspectRatio: "3 / 4", objectFit: "cover", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
             </div>
             <div style={{ flex: "999 1 320px", minWidth: 0 }}>
               <div style={{ ...eyebrow, color: C.sky }}>WHO WE ARE</div>
@@ -231,6 +230,11 @@ export default function AdsLanding() {
               </div>
             </div>
           </div>
+          <figure style={{ maxWidth: 760, margin: "28px auto 0" }}>
+            <img src="/team/team-lake.jpg" alt="The CallByDani team in Guatemala" width={1200} height={540} loading="lazy"
+              style={{ width: "100%", height: "auto", display: "block", borderRadius: 18, border: "1px solid rgba(255,255,255,0.12)" }} />
+            <figcaption style={{ color: C.light, fontSize: 13, textAlign: "center", marginTop: 10 }}>Our team in Guatemala</figcaption>
+          </figure>
         </section>
 
         {/* PRICING SUMMARY */}
