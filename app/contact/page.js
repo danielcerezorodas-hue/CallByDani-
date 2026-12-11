@@ -35,6 +35,8 @@ export default function ContactPage() {
     const params = new URLSearchParams(window.location.search);
     setQuote(params.get("quote") === "1");
     const agents = Number.parseInt(params.get("agents"), 10);
+    const PLAN_NAMES = { messages: "Message Answering ($450/month)", "messages-xmas": "Christmas promo: messages added to my agents ($100/agent/month)" };
+    if (PLAN_NAMES[params.get("plan")]) setForm(p => ({ ...p, plan: PLAN_NAMES[params.get("plan")] }));
     if (agents >= 1 && agents <= 20) {
       setForm(p => ({ ...p, plan: `${agents} agent${agents === 1 ? "" : "s"}` }));
     }

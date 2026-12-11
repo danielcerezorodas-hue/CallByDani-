@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { AGENT_PRICE_ID, SETUP_FEE_PRICE_ID, SETUP_FEE_PER_AGENT, AI_RECEPTIONIST_PRICE_ID, missingPriceEnv } from '../stripe/prices';
+import { AGENT_PRICE_ID, SETUP_FEE_PRICE_ID, SETUP_FEE_PER_AGENT, AI_RECEPTIONIST_PRICE_ID, MESSAGES_PRICE_ID, MESSAGES_DECEMBER_COUPON, isDecember, missingPriceEnv } from '../stripe/prices';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -11,6 +11,22 @@ export async function POST(req) {
   if (missing) return Response.json({ error: `Payments are not configured yet (missing ${missing})` }, { status: 500 });
   try {
     const { agents, email, plan, trial } = await req.json();
+
+    if (plan === 'messages') {
+      if (!MESSAGES_PRICE_ID) return Response.json({ error: 'Payments are not configured yet (missing STRIPE_MESSAGES_PRICE_ID)' }, { status: 500 });
+      const session = await stripe.checkout.sessions.create({
+        mode: 'subscription',
+        ...(email ? { customer_email: email } : {}),
+        line_items: [{ price: MESSAGES_PRICE_ID, quantity: 1 }],
+        // Diciembre: 10% de descuento en el primer mes
+        ...(MESSAGES_DECEMBER_COUPON && isDecember() ? { discounts: [{ coupon: MESSAGES_DECEMBER_COUPON }] } : {}),
+        metadata: { plan: 'messages' },
+        custom_text: { submit: { message: '100 conversations a month are included. Extra conversations are $4.50 each and are billed at the end of the month.' } },
+        success_url: `${process.env.NEXT_PUBLIC_URL}/success?session_id={CHECKOUT_SESSION_ID}&plan=messages`,
+        cancel_url: `${process.env.NEXT_PUBLIC_URL}/pricing`,
+      });
+      return Response.json({ url: session.url });
+    }
 
     if (plan === 'ai_receptionist') {
       const session = await stripe.checkout.sessions.create({

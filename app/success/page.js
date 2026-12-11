@@ -16,6 +16,17 @@ const MESSAGES = {
       "Forward your phone number to us",
     ],
   },
+  messages: {
+    icon: "💬",
+    title: "Message Answering is on its way!",
+    text: "Your subscription is active. We're setting up your bilingual team to answer your emails, chats, texts and social media messages.",
+    note: "100 conversations included every month",
+    steps: [
+      "Upload your company documents (prices, hours, FAQ)",
+      "Tell us which inboxes and accounts we'll answer",
+      "Give our team access to those channels",
+    ],
+  },
   agents: {
     icon: "🎉",
     title: "Welcome to CallByDani!",
