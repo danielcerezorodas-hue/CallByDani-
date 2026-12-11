@@ -156,6 +156,26 @@ const STEPS = [
   { n: "03", title: "Forward your number", desc: "One redirect and your calls go straight to your bilingual team." },
 ];
 
+// Íconos navideños de línea (SVG), en lugar de emojis.
+const XMAS = {
+  snowflake: "M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2M4.2 10.6l3.3-.4-1.3-3.1M19.8 13.4l-3.3.4 1.3 3.1M4.2 13.4l3.3.4-1.3 3.1M19.8 10.6l-3.3-.4 1.3-3.1",
+  star: "M12 2.5l2.8 6 6.6.7-5 4.4 1.5 6.5L12 16.8l-5.9 3.3 1.5-6.5-5-4.4 6.6-.7z",
+  tree: "M12 2l4.5 6h-2.5l4.5 6h-3l4 5.5H4.5l4-5.5h-3l4.5-6H7.5zM12 19.5V22M10 22h4",
+  gift: "M3 8h18v4H3zM5 12h14v9H5zM12 8v13M12 8S10.5 3.5 8 4.2 8.5 8 12 8zM12 8s1.5-4.5 4-3.8S15.5 8 12 8z",
+  snowman: "M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 3.5h6M10 2v1.5h4V2M6.5 12l-3-1.5M17.5 12l3-1.5M12 12.5v.01M12 15.5v.01",
+  sleigh: "M2 15.5h14.5a3.5 3.5 0 0 0 3.5-3.5V8.5M3 15.5c0 2 1.2 3 3 3h13a2 2 0 0 0 2-2M6 15.5V10h7.5l2 5.5M20 8.5h2M8 18.5v2M16 18.5v2",
+  bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0M12 3V2",
+};
+
+function XmasIcon({ name, size, color = "#ffffff", stroke = 1.6, style }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round"
+      style={{ width: size, height: size, display: "block", ...style }}>
+      <path d={XMAS[name]} />
+    </svg>
+  );
+}
+
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -203,8 +223,8 @@ export default function LandingPage() {
   ];
 
   return (
-    <div style={{ background: C.white, fontFamily: "'DM Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <div style={{ background: C.white, fontFamily: "'Plus Jakarta Sans', sans-serif", color: C.text, overflowX: "hidden" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <style>{`
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -239,7 +259,7 @@ export default function LandingPage() {
       }}>
         <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
           <div style={{ width: 36, height: 36, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18}}>☎</div>
-          <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 20, color: scrolled ? C.navy : C.white, transition: "color 0.3s ease" }}>CallByDani</span>
+          <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 20, color: scrolled ? C.navy : C.white, transition: "color 0.3s ease" }}>CallByDani</span>
         </a>
         <div className="desktop-nav" style={{ alignItems: "center", gap: 24 }}>
           {navLinks.map (l => (
@@ -295,24 +315,24 @@ export default function LandingPage() {
             {/* Nieve */}
             {Array.from({ length: 16 }).map((_, i) => (
               <div key={i} className={i > 9 ? "xmas-deco xmas-hide-sm" : "xmas-deco"} style={{
-                top: 0, left: `${(i * 6.3 + 2) % 100}%`, fontSize: 10 + (i % 4) * 5, color: "#fff", opacity: 0.55 + (i % 3) * 0.15,
+                top: 0, left: `${(i * 6.3 + 2) % 100}%`, opacity: 0.45 + (i % 3) * 0.15,
                 animation: `snowFall ${9 + (i % 5) * 2}s linear ${-(i * 1.3)}s infinite`,
-              }}>❄</div>
+              }}><XmasIcon name="snowflake" size={10 + (i % 4) * 5} stroke={1.4} /></div>
             ))}
             {/* Santa en su trineo cruzando el cielo */}
-            <div className="xmas-deco" style={{ top: "15%", left: "-25vw", fontSize: "clamp(26px, 4vw, 40px)", whiteSpace: "nowrap", animation: "sleighFly 16s linear 2s infinite" }}>🎅🛷🦌🦌</div>
-            <div className="xmas-deco" style={{ top: "6%", right: "8%", fontSize: "clamp(34px, 5vw, 56px)", opacity: 0.9 }}>⭐</div>
-            <div className="xmas-deco" style={{ bottom: "5%", left: "4%", fontSize: "clamp(52px, 8vw, 92px)", animation: "treeGlow 3s ease-in-out infinite" }}>🎄</div>
-            <div className="xmas-deco" style={{ bottom: "6%", left: "calc(4% + clamp(50px, 7vw, 84px))", fontSize: "clamp(24px, 3.5vw, 38px)", animation: "giftHop 4s ease-in-out infinite" }}>🎁</div>
-            <div className="xmas-deco xmas-hide-sm" style={{ bottom: "7%", right: "6%", fontSize: "clamp(40px, 6vw, 64px)" }}>⛄</div>
-            <div className="xmas-deco" style={{ bottom: "6%", right: "calc(6% + clamp(42px, 6vw, 66px))", fontSize: "clamp(22px, 3vw, 34px)", animation: "giftHop 4s ease-in-out 1.5s infinite" }}>🎁</div>
+            <div className="xmas-deco" style={{ top: "15%", left: "-25vw", opacity: 0.85, animation: "sleighFly 16s linear 2s infinite" }}><XmasIcon name="sleigh" size="clamp(34px, 5vw, 52px)" color="#fca5a5" /></div>
+            <div className="xmas-deco" style={{ top: "6%", right: "8%", opacity: 0.9 }}><XmasIcon name="star" size="clamp(34px, 5vw, 56px)" color="#facc15" /></div>
+            <div className="xmas-deco" style={{ bottom: "5%", left: "4%", animation: "treeGlow 3s ease-in-out infinite" }}><XmasIcon name="tree" size="clamp(52px, 8vw, 92px)" color="#4ade80" stroke={1.3} /></div>
+            <div className="xmas-deco" style={{ bottom: "6%", left: "calc(4% + clamp(50px, 7vw, 84px))", animation: "giftHop 4s ease-in-out infinite" }}><XmasIcon name="gift" size="clamp(24px, 3.5vw, 38px)" color="#fca5a5" /></div>
+            <div className="xmas-deco xmas-hide-sm" style={{ bottom: "7%", right: "6%" }}><XmasIcon name="snowman" size="clamp(40px, 6vw, 64px)" stroke={1.4} /></div>
+            <div className="xmas-deco" style={{ bottom: "6%", right: "calc(6% + clamp(42px, 6vw, 66px))", animation: "giftHop 4s ease-in-out 1.5s infinite" }}><XmasIcon name="gift" size="clamp(22px, 3vw, 34px)" color="#facc15" /></div>
           </div>
         )}
 
         <div style={{ maxWidth: 780, margin: "0 auto", textAlign: "center", position: "relative" }}>
           {christmas ? (
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: `${C.xmasRed}26`, border: `1px solid ${C.xmasRed}66`, borderRadius: 20, padding: "6px 18px", marginBottom: 28 }}>
-              <span style={{ fontSize: 14 }}>🎄</span>
+              <XmasIcon name="tree" size={15} color="#fca5a5" stroke={2} />
               <span style={{ color: "#fca5a5", fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>MERRY CHRISTMAS · FELIZ NAVIDAD</span>
             </div>
           ) : (
@@ -321,7 +341,7 @@ export default function LandingPage() {
               <span style={{ color: C.sky, fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>BILINGUAL CALL CENTER · AI POWERED</span>
             </div>
           )}
-          <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(38px, 6vw, 68px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 20 }}>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(38px, 6vw, 68px)", fontWeight: 900, color: C.white, lineHeight: 1.1, marginBottom: 20 }}>
             Your calls answered.<br />
             <span style={{ fontStyle: "italic", color: C.sky }}>Every single one.</span>
           </h1>
@@ -333,13 +353,13 @@ export default function LandingPage() {
             Your first week is free: real calls answered + agent training included. <a href="#free-week" style={{ color: C.white }}>See what you get ↓</a>
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginBottom: 60 }}>
-            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.blue, color: C.white, border: "none", borderRadius: 12, padding: "15px 36px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Playfair Display', serif", boxShadow: `0 0 40px ${C.blue}40` }}>Start My Free Week →</button>
+            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.blue, color: C.white, border: "none", borderRadius: 12, padding: "15px 36px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Plus Jakarta Sans', sans-serif", boxShadow: `0 0 40px ${C.blue}40` }}>Start My Free Week →</button>
             <button onClick={() => window.location.href = "/contact?quote=1"} style={{ background: "rgba(255,255,255,0.1)", color: C.white, border: "1px solid rgba(255,255,255,0.2)", borderRadius: 12, padding: "15px 28px", fontWeight: 700, fontSize: 15, cursor: "pointer", fontFamily: "inherit" }}>Get a Free Quote</button>
           </div>
           <div style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
             {STATS.map((s, i) => (
               <div key={i} style={{ textAlign: "center" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 900, color: C.white }}>{s.value}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 28, fontWeight: 900, color: C.white }}>{s.value}</div>
                 <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 12, marginTop: 3 }}>{s.label}</div>
               </div>
             ))}
@@ -351,13 +371,13 @@ export default function LandingPage() {
       {christmas && (
         <section id="christmas" style={{ background: `repeating-linear-gradient(135deg, ${C.xmasRed} 0 22px, #b91c1c 22px 44px)`, padding: "22px 24px", borderTop: `4px solid ${C.xmasGreen}`, borderBottom: `4px solid ${C.xmasGreen}` }}>
           <div style={{ maxWidth: 960, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "center", gap: "12px 20px", flexWrap: "wrap", textAlign: "center" }}>
-            <span aria-hidden="true" style={{ fontSize: 28 }}>🎅</span>
+            <XmasIcon name="bell" size={30} stroke={1.8} />
             <div>
-              <div style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(18px, 2.6vw, 24px)", fontWeight: 900, color: C.white }}>
+              <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(18px, 2.6vw, 24px)", fontWeight: 900, color: C.white }}>
                 Give your business the gift of never missing a call.
               </div>
               <div style={{ color: "rgba(255,255,255,0.9)", fontSize: 14, marginTop: 2 }}>
-                We answer in English & Spanish while you're busy wrapping presents. 🎁
+                We answer in English & Spanish while you're busy wrapping presents.
               </div>
             </div>
             <button onClick={() => window.location.href = "/pricing"} style={{
@@ -373,7 +393,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>WHAT WE DO</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
               Your phone, answered by a <span style={{ fontStyle: "italic", color: C.blue }}>bilingual team</span>
             </h2>
             <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, maxWidth: 620, margin: "14px auto 0" }}>
@@ -393,7 +413,7 @@ export default function LandingPage() {
             {PLANS.map((p, i) => (
               <div key={i} style={{ background: `linear-gradient(160deg, ${C.navyDark}, ${C.navyLight})`, borderRadius: 18, padding: "28px 26px", color: C.white, display: "flex", flexDirection: "column" }}>
                 <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 1.5, marginBottom: 10 }}>{p.tag}</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 700, marginBottom: 10 }}>{p.title}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 22, fontWeight: 700, marginBottom: 10 }}>{p.title}</div>
                 <div style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, lineHeight: 1.7, flex: 1, marginBottom: 16 }}>{p.desc}</div>
                 <div style={{ color: C.white, fontWeight: 800, fontSize: 14 }}>{p.from}</div>
               </div>
@@ -410,7 +430,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div style={{ display: "inline-block", background: C.greenDim, color: C.xmasGreen, border: `1px solid ${C.green}50`, borderRadius: 20, padding: "5px 16px", fontSize: 12, fontWeight: 800, letterSpacing: 1, marginBottom: 16 }}>$0 FOR YOUR FIRST 7 DAYS</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
               Your first week is <span style={{ fontStyle: "italic", color: C.blue }}>free</span>. Here's what you get.
             </h2>
             <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, maxWidth: 620, margin: "14px auto 0" }}>
@@ -427,7 +447,7 @@ export default function LandingPage() {
             ))}
           </div>
           <div style={{ textAlign: "center", marginTop: 36 }}>
-            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.navy, color: C.white, border: "none", borderRadius: 12, padding: "15px 34px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Playfair Display', serif" }}>Start My Free Week →</button>
+            <button onClick={() => window.location.href = "/pricing"} style={{ background: C.navy, color: C.white, border: "none", borderRadius: 12, padding: "15px 34px", fontWeight: 900, fontSize: 16, cursor: "pointer", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>Start My Free Week →</button>
             <div style={{ color: C.light, fontSize: 12, marginTop: 12 }}>Card required · Nothing charged until day 8 · Cancel before day 8 and pay $0</div>
           </div>
         </div>
@@ -438,14 +458,14 @@ export default function LandingPage() {
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 44 }}>
             <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>WHY BILINGUAL</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
               Why your business needs a <span style={{ fontStyle: "italic", color: C.blue }}>bilingual call center</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginBottom: 12 }}>
             {WHY_STATS.map((s, i) => (
               <div key={i} style={{ textAlign: "center", background: C.navyDark, borderRadius: 16, padding: "26px 20px" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, fontWeight: 900, color: C.sky }}>{s.value}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 40, fontWeight: 900, color: C.sky }}>{s.value}</div>
                 <div style={{ color: "rgba(255,255,255,0.75)", fontSize: 13, lineHeight: 1.5, marginTop: 6 }}>{s.label}</div>
               </div>
             ))}
@@ -467,7 +487,7 @@ export default function LandingPage() {
 <section id="demo" style={{ padding: "90px 24px", background: C.navyDark }}>
   <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
     <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>SEE IT IN ACTION</div>
-    <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white, marginBottom: 40 }}>
+    <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white, marginBottom: 40 }}>
       Meet <span style={{ fontStyle: "italic", color: C.sky }}>CallByDani</span>
     </h2>
     <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", boxShadow: `0 0 60px ${C.blue}30` }}>
@@ -487,16 +507,16 @@ export default function LandingPage() {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>HOW IT WORKS</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
               Getting started in <span style={{ fontStyle: "italic", color: C.blue }}>3 simple steps</span>
             </h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
             {STEPS.map((s, i) => (
               <div key={i} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 18, padding: "32px 28px", position: "relative", overflow: "hidden" }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 64, fontWeight: 900, color: C.navy, opacity: 0.06, position: "absolute", top: -8, right: 16, lineHeight: 1 }}>{s.n}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 64, fontWeight: 900, color: C.navy, opacity: 0.06, position: "absolute", top: -8, right: 16, lineHeight: 1 }}>{s.n}</div>
                 <div style={{ color: C.blue, fontSize: 10, fontWeight: 800, letterSpacing: 1.5, marginBottom: 14 }}>STEP {s.n}</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: C.navy, marginBottom: 10 }}>{s.title}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 20, fontWeight: 700, color: C.navy, marginBottom: 10 }}>{s.title}</div>
                 <div style={{ color: C.muted, fontSize: 14, lineHeight: 1.7 }}>{s.desc}</div>
               </div>
             ))}
@@ -509,7 +529,7 @@ export default function LandingPage() {
   <div style={{ maxWidth: 860, margin: "0 auto" }}>
     <div style={{ textAlign: "center", marginBottom: 56 }}>
       <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>WHO IT'S FOR</div>
-      <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+      <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
         Built for businesses that<br /><span style={{ fontStyle: "italic", color: C.blue }}>can't afford to miss a call</span>
       </h2>
       <p style={{ color: C.muted, fontSize: 14, marginTop: 14 }}>Tap a card to see what we do for you</p>
@@ -532,7 +552,7 @@ export default function LandingPage() {
                 display: "flex", flexDirection: "column",
               }}>
                 <div style={{ fontSize: 32, marginBottom: 12 }}>{s.icon}</div>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 17, color: C.navy, marginBottom: 6 }}>{s.name}</div>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 17, color: C.navy, marginBottom: 6 }}>{s.name}</div>
                 <div style={{ color: C.muted, fontSize: 13, lineHeight: 1.6, flex: 1 }}>{s.desc}</div>
                 <div style={{ color: C.blue, fontSize: 12, fontWeight: 700, marginTop: 16 }}>Learn more ↻</div>
               </div>
@@ -544,7 +564,7 @@ export default function LandingPage() {
                 background: `linear-gradient(160deg, ${C.navyDark}, ${C.navyLight})`, borderRadius: 16, padding: "22px 22px",
                 display: "flex", flexDirection: "column",
               }}>
-                <div style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 16, color: C.white, marginBottom: 12 }}>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 16, color: C.white, marginBottom: 12 }}>
                   {s.icon} {s.name}
                 </div>
                 <ul style={{ listStyle: "none", flex: 1 }}>
@@ -576,7 +596,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>FEATURES</div>
-            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white }}>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white }}>
               Everything your agents need<br /><span style={{ fontStyle: "italic", color: C.sky }}>to never drop the ball</span>
             </h2>
           </div>
@@ -605,7 +625,7 @@ export default function LandingPage() {
           <div style={{ maxWidth: 960, margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: 44 }}>
               <div style={{ color: C.blue, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>TESTIMONIALS</div>
-              <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
+              <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.navy }}>
                 What our <span style={{ fontStyle: "italic", color: C.blue }}>clients say</span>
               </h2>
             </div>
@@ -626,7 +646,7 @@ export default function LandingPage() {
       {/* CTA */}
       <section style={{ padding: "90px 24px", background: C.offWhite }}>
         <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: C.navy, lineHeight: 1.1, marginBottom: 14 }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: C.navy, lineHeight: 1.1, marginBottom: 14 }}>
             Ready to never miss<br /><span style={{ fontStyle: "italic", color: C.blue }}>another call?</span>
           </h2>
           <p style={{ color: C.muted, fontSize: 15, marginBottom: 36 }}>Join businesses across the US that trust CallByDani to handle their customer calls professionally.</p>
@@ -667,7 +687,7 @@ export default function LandingPage() {
         <div style={{ maxWidth: 860, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ width: 28, height: 28, borderRadius: 7, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13 }}>☎</div>
-            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: 15, color: C.white }}>CallByDani.com</span>
+            <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 700, fontSize: 15, color: C.white }}>CallByDani.com</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12 }}>
             <a href={`tel:${CONTACT.phone}`} style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>📞 {CONTACT.phoneLabel}</a>

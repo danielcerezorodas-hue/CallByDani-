@@ -9,7 +9,8 @@ export const metadata = {
 
 export default function ThankYouPage() {
   return (
-    <div style={{ background: "#0f1e30", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'DM Sans', sans-serif", padding: 24 }}>
+    <div style={{ background: "#0f1e30", minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Plus Jakarta Sans', sans-serif", padding: 24 }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <LeadConversion />
       <div style={{ background: "#1a2e4a", border: "1px solid #0ea5e9", borderRadius: 20, padding: "48px 40px", textAlign: "center", maxWidth: 480 }}>
         <div style={{ fontSize: 60, marginBottom: 20 }}>🎉</div>

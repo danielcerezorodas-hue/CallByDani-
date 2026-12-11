@@ -14,8 +14,8 @@ export const CONTACT_PHONE = "1 (855) 684-6989";
 
 export default function LegalPage({ title, updated, children }) {
   return (
-    <div style={{ background: C.bg, minHeight: "100vh", fontFamily: "'DM Sans', system-ui, sans-serif", color: C.text }}>
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <div style={{ background: C.bg, minHeight: "100vh", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", color: C.text }}>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
       <style>{`
         .legal h2 { font-size: 18px; font-weight: 800; color: ${C.navy}; margin: 30px 0 10px; }
         .legal p, .legal li { font-size: 15px; line-height: 1.75; color: ${C.text}; }
@@ -28,7 +28,7 @@ export default function LegalPage({ title, updated, children }) {
         <div style={{ maxWidth: 820, width: "100%", margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
           <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
             <span style={{ width: 32, height: 32, borderRadius: 9, background: C.blue, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>☎</span>
-            <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 18, color: "#fff" }}>CallByDani</span>
+            <span style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 900, fontSize: 18, color: "#fff" }}>CallByDani</span>
           </a>
           <div style={{ display: "flex", gap: 16, fontSize: 13 }}>
             <a href="/privacy" style={{ color: "rgba(255,255,255,0.75)", textDecoration: "none" }}>Privacy</a>
@@ -37,7 +37,7 @@ export default function LegalPage({ title, updated, children }) {
         </div>
       </nav>
       <main className="legal" style={{ maxWidth: 820, margin: "0 auto", padding: "40px 16px 80px" }}>
-        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: "clamp(30px, 5vw, 40px)", fontWeight: 900, color: C.navy, margin: "0 0 6px" }}>{title}</h1>
+        <h1 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(30px, 5vw, 40px)", fontWeight: 900, color: C.navy, margin: "0 0 6px" }}>{title}</h1>
         <div style={{ color: C.muted, fontSize: 13, marginBottom: 28 }}>Last updated: {updated}</div>
         {children}
         <div style={{ borderTop: `1px solid ${C.border}`, marginTop: 40, paddingTop: 20, color: C.muted, fontSize: 13 }}>
