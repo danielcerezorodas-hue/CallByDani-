@@ -24,11 +24,41 @@ const C = {
 const PHONE = "+18556846989";
 const PHONE_LABEL = "(855) 684-6989";
 
+// Íconos de línea (SVG) en lugar de emojis: se ven igual en todos los teléfonos.
+const ICONS = {
+  phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
+  globe: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z",
+  calendar: "M3 5h18v16H3zM16 3v4M8 3v4M3 10h18",
+  target: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  clipboard: "M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h6",
+  gift: "M3 8h18v4H3zM5 12h14v9H5zM12 8v13M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z",
+  pin: "M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  alert: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 7v6M12 16.5v.5",
+  chevron: "M6 9l6 6 6-6",
+};
+
+function Icon({ name, size = 22, color = "currentColor", stroke = 2 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color}
+      strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", display: "block" }}>
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}
+
 const BENEFITS = [
-  { icon: "🌎", title: "English & Spanish", desc: "Every caller is answered in the language they're most comfortable with." },
-  { icon: "📅", title: "Appointments booked", desc: "Consultations, service visits and showings go straight onto your calendar." },
-  { icon: "🎯", title: "Leads captured", desc: "Name, number and what they need, so you only call back the ones ready to buy." },
-  { icon: "📋", title: "Every call summarized", desc: "Recordings and a summary of each call, sent to your email or WhatsApp." },
+  { icon: "globe", title: "English & Spanish", desc: "Every caller is answered in the language they're most comfortable with." },
+  { icon: "calendar", title: "Appointments booked", desc: "Consultations, service visits and showings go straight onto your calendar." },
+  { icon: "target", title: "Leads captured", desc: "Name, number and what they need, so you only call back the ones ready to buy." },
+  { icon: "clipboard", title: "Every call summarized", desc: "Recordings and a summary of each call, sent to your email or WhatsApp." },
+];
+
+const FAQ = [
+  { q: "Does Spanish cost extra?", a: "No. Every plan is bilingual: your callers are answered in English or Spanish at the same price." },
+  { q: "Are your agents real people?", a: "With the Dedicated Agent plan, a real bilingual person answers your calls 8 hours a day, Monday to Friday, and our AI receptionist covers the rest. With the AI Receptionist plan, our AI answers 24/7, and if a caller wants a person it takes their details so you can call them back." },
+  { q: "Where are your agents?", a: "Our agents are a trained bilingual team in Guatemala, managed by CallByDani from Wilmington, North Carolina." },
+  { q: "Is there a contract?", a: "No long-term contract. Plans are month to month, and you can cancel with 30 days' notice." },
+  { q: "How do I get started?", a: "Leave your details or call us. We learn how your business works, set up how calls should be answered, and you forward your calls to us." },
 ];
 
 const BUSINESS_TYPES = [
@@ -92,6 +122,9 @@ export default function AdsLanding() {
         html { scroll-behavior: smooth; }
         .call-bar { display: flex; }
         .nav-call-label { display: none; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq[open] .faq-chevron { transform: rotate(180deg); }
+        .faq-chevron { transition: transform 0.2s; }
         @media (min-width: 720px) {
           .call-bar { display: none; }
           .nav-call-label { display: inline; }
@@ -103,11 +136,11 @@ export default function AdsLanding() {
         {/* TOP BAR */}
         <nav style={{ background: C.navyDark, padding: "0 20px", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <div style={{ width: 34, height: 34, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17 }}>☎</div>
+            <div style={{ width: 34, height: 34, borderRadius: 10, background: C.blue, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="phone" size={18} color={C.white} /></div>
             <span style={{ fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 19, color: C.white }}>CallByDani</span>
           </a>
           <a href={`tel:${PHONE}`} aria-label={`Call ${PHONE_LABEL}`} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.blue, color: C.white, borderRadius: 10, padding: "9px 14px", fontWeight: 800, fontSize: 14, textDecoration: "none" }}>
-            📞 <span className="nav-call-label">{PHONE_LABEL}</span>
+            <Icon name="phone" size={16} /> <span className="nav-call-label">{PHONE_LABEL}</span>
           </a>
         </nav>
 
@@ -128,7 +161,7 @@ export default function AdsLanding() {
               display: "block", maxWidth: 420, margin: "0 auto", background: C.blue, color: C.white, borderRadius: 16,
               padding: "18px 20px", textDecoration: "none", boxShadow: `0 0 40px ${C.blue}55`,
             }}>
-              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, opacity: 0.9 }}>📞 TAP TO CALL</div>
+              <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1, opacity: 0.9, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}><Icon name="phone" size={14} /> TAP TO CALL</div>
               <div style={{ fontSize: "clamp(26px, 7vw, 32px)", fontWeight: 900, marginTop: 4 }}>{PHONE_LABEL}</div>
             </a>
             <a href="#get-started" style={{ display: "inline-block", marginTop: 18, color: "rgba(255,255,255,0.8)", fontSize: 15, fontWeight: 600 }}>
@@ -150,7 +183,7 @@ export default function AdsLanding() {
               Prefer a person? Just ask, and it connects you with our team or takes your details so we call you back.
             </p>
             <a href={`tel:${PHONE}`} style={{ display: "inline-flex", alignItems: "center", gap: 10, background: C.white, color: C.navyDark, borderRadius: 12, padding: "15px 26px", fontWeight: 900, fontSize: 17, textDecoration: "none" }}>
-              📞 Call the AI · {PHONE_LABEL}
+              <Icon name="phone" size={18} /> Call the AI · {PHONE_LABEL}
             </a>
           </div>
         </section>
@@ -165,11 +198,38 @@ export default function AdsLanding() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14 }}>
               {BENEFITS.map(b => (
                 <div key={b.title} style={{ background: C.offWhite, border: `1px solid ${C.border}`, borderRadius: 16, padding: "20px 20px" }}>
-                  <div style={{ fontSize: 26, marginBottom: 8 }}>{b.icon}</div>
+                  <div style={{ width: 44, height: 44, borderRadius: 12, background: C.navyDark, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>
+                    <Icon name={b.icon} color={C.sky} />
+                  </div>
                   <div style={{ fontWeight: 800, fontSize: 16, color: C.navy, marginBottom: 6 }}>{b.title}</div>
                   <div style={{ color: C.muted, fontSize: 14, lineHeight: 1.6 }}>{b.desc}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHO WE ARE */}
+        <section style={{ padding: "56px 20px", background: C.navyDark, color: C.white }}>
+          <div style={{ maxWidth: 760, margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center" }}>
+            <div style={{ flex: "1 1 200px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+              <div aria-hidden="true" style={{ width: 112, height: 112, borderRadius: "50%", background: C.blue, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Playfair Display', serif", fontWeight: 900, fontSize: 40 }}>DC</div>
+              <div style={{ fontWeight: 800, fontSize: 16 }}>Daniel Cerezo</div>
+              <div style={{ color: C.light, fontSize: 13 }}>Founder, CallByDani</div>
+            </div>
+            <div style={{ flex: "999 1 320px", minWidth: 0 }}>
+              <div style={{ ...eyebrow, color: C.sky }}>WHO WE ARE</div>
+              <h2 style={{ ...h2, color: C.white, marginBottom: 14 }}>A real team behind <span style={{ fontStyle: "italic", color: C.sky }}>every call</span></h2>
+              <p style={{ color: "rgba(255,255,255,0.78)", fontSize: 16, lineHeight: 1.65, marginBottom: 12 }}>
+                CallByDani is run by Daniel Cerezo from Wilmington, North Carolina. Our bilingual agents are a trained team in Guatemala
+                who answer as if they worked inside your business, in English or Spanish.
+              </p>
+              <p style={{ color: "rgba(255,255,255,0.78)", fontSize: 16, lineHeight: 1.65, marginBottom: 16 }}>
+                We started CallByDani to help US business owners grow, uniting the US and Guatemala to work together.
+              </p>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, color: C.light, fontSize: 14 }}>
+                <Icon name="pin" size={16} color={C.sky} /> CBD Business Solutions LLC · Wilmington, NC
+              </div>
             </div>
           </div>
         </section>
@@ -208,12 +268,31 @@ export default function AdsLanding() {
         {/* FREE WEEK */}
         <section style={{ padding: "56px 20px" }}>
           <div style={{ maxWidth: 680, margin: "0 auto", textAlign: "center", border: `2px dashed ${C.blue}`, borderRadius: 22, padding: "32px 22px" }}>
-            <div style={{ fontSize: 34, marginBottom: 8 }}>🎁</div>
+            <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}><Icon name="gift" size={34} color={C.blue} /></div>
             <h2 style={{ ...h2, color: C.navy, marginBottom: 12 }}>Your first week <span style={{ fontStyle: "italic", color: C.blue }}>is on us</span></h2>
             <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.65 }}>
               With a dedicated agent plan, a bilingual agent answers your real customer calls for 7 days while we train them on your business.
               You pay nothing for the calls or the training. Not for you? Let us know before day 8 and you're never charged.
             </p>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section style={{ padding: "0 20px 56px" }}>
+          <div style={{ maxWidth: 680, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 24 }}>
+              <div style={eyebrow}>QUESTIONS</div>
+              <h2 style={{ ...h2, color: C.navy }}>Before you <span style={{ fontStyle: "italic", color: C.blue }}>ask</span></h2>
+            </div>
+            {FAQ.map(f => (
+              <details key={f.q} className="faq" style={{ borderBottom: `1px solid ${C.border}` }}>
+                <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, padding: "18px 2px", cursor: "pointer", fontWeight: 800, fontSize: 16, color: C.navy, listStyle: "none" }}>
+                  {f.q}
+                  <span className="faq-chevron" style={{ color: C.blue }}><Icon name="chevron" size={20} /></span>
+                </summary>
+                <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.65, padding: "0 2px 18px" }}>{f.a}</p>
+              </details>
+            ))}
           </div>
         </section>
 
@@ -246,7 +325,7 @@ export default function AdsLanding() {
                   {BUSINESS_TYPES.map(b => <option key={b} value={b}>{b}</option>)}
                 </select>
               </div>
-              {error && <div style={{ color: "#dc2626", fontSize: 14, marginBottom: 14 }}>⚠ {error}</div>}
+              {error && <div role="alert" style={{ color: "#dc2626", fontSize: 14, marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}><Icon name="alert" size={16} /> {error}</div>}
               <button type="submit" disabled={sending} style={{
                 width: "100%", padding: "16px 0", background: C.navy, color: C.white, border: "none", borderRadius: 12,
                 fontWeight: 900, fontSize: 16, cursor: sending ? "not-allowed" : "pointer", fontFamily: "inherit",
@@ -276,7 +355,7 @@ export default function AdsLanding() {
         background: C.blue, color: C.white, borderRadius: 14, padding: "16px 0", fontWeight: 900, fontSize: 17,
         textDecoration: "none", boxShadow: "0 8px 30px rgba(15,30,48,0.35)",
       }}>
-        📞 Call now · {PHONE_LABEL}
+        <Icon name="phone" size={18} /> Call now · {PHONE_LABEL}
       </a>
     </div>
   );
