@@ -26,7 +26,7 @@ const C = {
 };
 
 const STATS = [
-  { value: "98%", label: "Resolution rate" },
+  { value: "7 days", label: "Free first week" },
   { value: "< 2s", label: "Answer time" },
   { value: "24/7", label: "AI coverage" },
   { value: "EN/ES", label: "Bilingual" },
@@ -65,11 +65,19 @@ const FREE_WEEK = [
   { day: "DAY 8", title: "You decide", desc: "Happy? Your dedicated agent, already trained, starts on day 8. Not for you? Let us know before day 8 and you're never charged." },
 ];
 
-// Por qué un call center bilingüe. Datos: U.S. Census Bureau (ACS 2022 y estimaciones de población 2023).
+// Por qué un call center bilingüe. Datos: U.S. Census Bureau (ACS 2024 vía USAFacts; estimaciones de población 2023).
 const WHY_STATS = [
-  { value: "41M+", label: "people in the US speak Spanish at home" },
+  { value: "44.9M", label: "people in the US speak Spanish at home, about 1 in 7" },
   { value: "65M+", label: "Hispanic people live in the US, about 1 in 5 Americans" },
   { value: "#2", label: "the US has the 2nd-largest Spanish-speaking population in the world" },
+];
+
+// Datos curiosos, todos con fuente pública. Si cambias uno, cambia también su fuente.
+const FACTS = [
+  { value: "78%", label: "of US consumers have given up on a business after an unanswered call", source: "CallRail consumer survey, 2025 (1,000 US consumers)" },
+  { value: "44%", label: "of calls to businesses never reach a person", source: "Invoca benchmark report, 2026 (70M calls)" },
+  { value: "21%", label: "of callers immediately call another business when you don't answer", source: "CallRail consumer survey, 2025" },
+  { value: "28%", label: "of people in California and Texas speak Spanish at home", source: "U.S. Census Bureau, American Community Survey 2024" },
 ];
 
 const WHY_REASONS = [
@@ -483,24 +491,26 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* DEMO VIDEO */}
-<section id="demo" style={{ padding: "90px 24px", background: C.navyDark }}>
-  <div style={{ maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
-    <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>SEE IT IN ACTION</div>
-    <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white, marginBottom: 40 }}>
-      Meet <span style={{ fontStyle: "italic", color: C.sky }}>CallByDani</span>
-    </h2>
-    <div style={{ borderRadius: 20, overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", boxShadow: `0 0 60px ${C.blue}30` }}>
-      <video
-        src="/demo-en.mp4"
-        controls
-        playsInline
-        preload="metadata"
-        style={{ width: "100%", display: "block", background: "#000" }}
-      />
-    </div>
-  </div>
-</section>
+      {/* DID YOU KNOW */}
+      <section id="did-you-know" style={{ padding: "90px 24px", background: C.navyDark }}>
+        <div style={{ maxWidth: 960, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", marginBottom: 44 }}>
+            <div style={{ color: C.sky, fontSize: 11, fontWeight: 800, letterSpacing: 2, marginBottom: 12 }}>DID YOU KNOW?</div>
+            <h2 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, color: C.white }}>
+              What a missed call <span style={{ fontStyle: "italic", color: C.sky }}>really costs</span>
+            </h2>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
+            {FACTS.map((f, i) => (
+              <div key={i} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 16, padding: "26px 22px", display: "flex", flexDirection: "column" }}>
+                <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 44, fontWeight: 900, color: C.sky, lineHeight: 1 }}>{f.value}</div>
+                <div style={{ color: C.white, fontSize: 15, lineHeight: 1.5, marginTop: 12, flex: 1 }}>{f.label}</div>
+                <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 11, lineHeight: 1.4, marginTop: 14 }}>Source: {f.source}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* HOW IT WORKS */}
       <section id="how" style={{ padding: "90px 24px", background: C.offWhite }}>
@@ -705,4 +715,4 @@ export default function LandingPage() {
       </footer>
     </div>
   );
-}
+}
